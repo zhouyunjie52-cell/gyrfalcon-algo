@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYRFALCON ALGO | 海东青算法</title>
+  <style>
+    :root {
+      --bg: #050506;
+      --surface: rgba(18, 19, 22, 0.72);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 5, 6, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 0.95rem;
+      background: linear-gradient(120deg, #ffffff 0%, #9ca3af 55%, #f9fafb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+      color: #fff;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 96px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: #d1d5db;
+      margin-bottom: 22px;
+    }
+
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 24px;
+      filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.35));
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #ffffff 0%, #d1d5db 55%, #6b7280 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    section {
+      margin-top: 64px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: #f3f4f6;
+      color: #050506;
+      font-weight: 600;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 280px;
+    }
+
+    #equityChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #f9fafb;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e5e7eb;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .terminal {
+      width: 100%;
+      max-width: 600px;
+      background: #0b0c0f;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.75);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .terminal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #14161b;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    .terminal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .terminal-body {
+      padding: 18px;
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .ok {
+      color: #f9fafb;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 72px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 64px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+          <path d="M40 12C28 18 24 26 24 32C24 38 28 46 40 52" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M12 32H50M12 32L20 27M12 32L20 37" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>GYRFALCON ALGO</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#performance">模拟净值</a>
+        <a href="#strategies">核心策略</a>
+        <a href="#pipeline">执行体系</a>
+      </nav>
+      <button class="btn" id="openTerminal">启动终端</button>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <section class="hero">
+      <div class="badge">QUANTITATIVE · DISCIPLINE · PRECISION</div>
+      <svg class="hero-logo" viewBox="0 0 120 120" fill="none" aria-label="Gyrfalcon Algo Logo">
+        <circle cx="60" cy="60" r="46" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+        <path d="M74 16C52 28 44 46 44 60C44 74 52 92 74 104" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M16 60H100M16 60L32 51M16 60L32 69" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>GYRFALCON<br/>ALGO</h1>
+      <p class="subtitle">海东青算法 —— 以冷静的量化模型、极简的风控纪律与毫秒级执行逻辑，在市场波动中寻找确定性。</p>
+      <div class="hero-actions">
+        <a href="#performance" class="btn">查看模拟净值</a>
+        <button class="btn btn-ghost" id="openTerminalHero">Gyrfalcon-terminal v3.2</button>
+      </div>
+    </section>
+
+    <section id="performance">
+      <h2 class="section-title">模拟净值曲线</h2>
+      <p class="section-desc">以下数据为前端生成的历史模拟演示曲线，仅用于页面视觉与交互展示。</p>
+      <div class="card">
+        <div class="chart-header">
+          <div class="metrics">
+            <div>
+              <div class="metric-label">模拟累计收益</div>
+              <div class="metric-value" id="statReturn">+0.0%</div>
+            </div>
+            <div>
+              <div class="metric-label">最大回撤</div>
+              <div class="metric-value" id="statDD">0.0%</div>
+            </div>
+            <div>
+              <div class="metric-label">最新净值</div>
+              <div class="metric-value" id="statNav">1.000</div>
+            </div>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab" data-range="1M">1M</button>
+            <button class="tab" data-range="3M">3M</button>
+            <button class="tab active" data-range="1Y">1Y</button>
+            <button class="tab" data-range="ALL">ALL</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="equityChart"></canvas>
+        </div>
+        <div class="disclaimer">提示：本页所有数值与终端状态均为模拟演示数据，不构成任何投资建议或实盘业绩承诺。</div>
+      </div>
+    </section>
+
+    <section id="strategies">
+      <h2 class="section-title">核心策略矩阵</h2>
+      <p class="section-desc">多周期低相关性组合，兼顾趋势捕捉、波动率收敛与风险对冲。</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">MOMENTUM</span>
+          <h3>动量突破子策略</h3>
+          <p>实时扫描量价结构与流动性失衡，在趋势启动初期快速建立头寸，严格跟踪止盈止损。</p>
+        </div>
+        <div class="card">
+          <span class="tag">VOL ARB</span>
+          <h3>波动率套利子策略</h3>
+          <p>围绕隐含与已实现波动率差值构建 Delta 中性头寸，降低单边方向暴露。</p>
+        </div>
+        <div class="card">
+          <span class="tag">MEAN REVERSION</span>
+          <h3>均值回归子策略</h3>
+          <p>在震荡区间与情绪过冲阶段捕捉短期偏离，配合仓位上限控制尾部回撤。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <h2 class="section-title">四步执行流水线</h2>
+      <p class="section-desc">从信号识别到动态风控，全流程规则化、可复盘。</p>
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag">01</span>
+          <h3>信号识别</h3>
+          <p>多因子过滤噪音，只保留高信噪比交易机会。</p>
+        </div>
+        <div class="card">
+          <span class="tag">02</span>
+          <h3>风险定量</h3>
+          <p>根据波动率与相关性动态分配仓位与回撤阈值。</p>
+        </div>
+        <div class="card">
+          <span class="tag">03</span>
+          <h3>毫秒执行</h3>
+          <p>拆单与滑点控制并行，提升成交质量。</p>
+        </div>
+        <div class="card">
+          <span class="tag">04</span>
+          <h3>动态风控</h3>
+          <p>实时监控净值曲线，触发阈值即自动降仓保护。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 GYRFALCON ALGO · Simulation Showcase Only
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="terminalModal">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span>Gyrfalcon-terminal v3.2</span>
+        <button class="terminal-close" id="closeTerminal" aria-label="关闭">&times;</button>
+      </div>
+      <div class="terminal-body">$ gyrfalcon --status --mode=simulation
+
+<span class="ok">[OK]</span> Core Engine             : ONLINE        (Latency: 1.4ms)
+<span class="ok">[OK]</span> Risk Guardrail          : ACTIVE        (Max DD Limit: 8.5%)
+<span class="ok">[OK]</span> Momentum Sub-Strategy   : SCANNING
+<span class="ok">[OK]</span> Vol Arb Sub-Strategy    : DELTA-NEUTRAL
+<span class="ok">[OK]</span> Mean Reversion Strategy : STANDBY
+
+Note: Simulation mode only. No live brokerage connection.</div>
+    </div>
+  </div>
+
+  <script>
+    const pCanvas = document.getElementById("particles");
+    const pCtx = pCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeParticles() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+      const count = Math.min(75, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * pCanvas.width,
+        y: Math.random() * pCanvas.height,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        a: Math.random() * 0.6 + 0.2
+      }));
+    }
+
+    function drawParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = pCanvas.width;
+        if (p.x > pCanvas.width) p.x = 0;
+        if (p.y < 0) p.y = pCanvas.height;
+        if (p.y > pCanvas.height) p.y = 0;
+
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pCtx.fillStyle = `rgba(255,255,255,${p.a})`;
+        pCtx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 110) {
+            pCtx.beginPath();
+            pCtx.moveTo(p.x, p.y);
+            pCtx.lineTo(q.x, q.y);
+            pCtx.strokeStyle = `rgba(255,255,255,${(1 - dist / 110) * 0.12})`;
+            pCtx.lineWidth = 0.7;
+            pCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener("resize", resizeParticles);
+    resizeParticles();
+    drawParticles();
+
+    const dataSets = {
+      "1M": [1.28, 1.29, 1.285, 1.30, 1.312, 1.308, 1.325, 1.33, 1.322, 1.345, 1.358, 1.362],
+      "3M": [1.18, 1.20, 1.19, 1.22, 1.24, 1.23, 1.26, 1.28, 1.275, 1.31, 1.335, 1.362],
+      "1Y": [1.00, 1.03, 1.01, 1.06, 1.09, 1.07, 1.14, 1.19, 1.17, 1.25, 1.31, 1.362],
+      "ALL": [0.95, 1.00, 1.04, 1.02, 1.10, 1.16, 1.13, 1.21, 1.27, 1.24, 1.31, 1.362]
+    };
+
+    const cCanvas = document.getElementById("equityChart");
+    const cCtx = cCanvas.getContext("2d");
+
+    function calcMaxDD(arr) {
+      let peak = arr[0];
+      let maxDD = 0;
+      for (const v of arr) {
+        if (v > peak) peak = v;
+        const dd = (peak - v) / peak;
+        if (dd > maxDD) maxDD = dd;
+      }
+      return maxDD;
+    }
+
+    function drawChart(range = "1Y") {
+      const values = dataSets[range];
+      const dpr = window.devicePixelRatio || 1;
+      const rect = cCanvas.getBoundingClientRect();
+      cCanvas.width = rect.width * dpr;
+      cCanvas.height = rect.height * dpr;
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width;
+      const h = rect.height;
+      const pad = 26;
+      const min = Math.min(...values) * 0.985;
+      const max = Math.max(...values) * 1.015;
+
+      cCtx.clearRect(0, 0, w, h);
+
+      cCtx.strokeStyle = "rgba(255,255,255,0.07)";
+      cCtx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad + ((h - pad * 2) * i) / 4;
+        cCtx.beginPath();
+        cCtx.moveTo(pad, y);
+        cCtx.lineTo(w - pad, y);
+        cCtx.stroke();
+      }
+
+      const grad = cCtx.createLinearGradient(0, pad, 0, h - pad);
+      grad.addColorStop(0, "rgba(255,255,255,0.28)");
+      grad.addColorStop(1, "rgba(255,255,255,0.0)");
+
+      cCtx.beginPath();
+      values.forEach((v, i) => {
+        const x = pad + ((w - pad * 2) * i) / (values.length - 1);
+        const y = h - pad - ((v - min) / (max - min)) * (h - pad * 2);
+        if (i === 0) cCtx.moveTo(x, y);
+        else cCtx.lineTo(x, y);
+      });
+      cCtx.strokeStyle = "#f9fafb";
+      cCtx.lineWidth = 2.4;
+      cCtx.stroke();
+
+      cCtx.lineTo(w - pad, h - pad);
+      cCtx.lineTo(pad, h - pad);
+      cCtx.closePath();
+      cCtx.fillStyle = grad;
+      cCtx.fill();
+
+      const ret = ((values[values.length - 1] / values[0]) - 1) * 100;
+      const dd = calcMaxDD(values) * 100;
+      document.getElementById("statReturn").textContent = `${ret >= 0 ? "+" : ""}${ret.toFixed(1)}%`;
+      document.getElementById("statDD").textContent = `-${dd.toFixed(1)}%`;
+      document.getElementById("statNav").textContent = values[values.length - 1].toFixed(3);
+    }
+
+    let currentRange = "1Y";
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRange = btn.dataset.range;
+        drawChart(currentRange);
+      });
+    });
+
+    window.addEventListener("resize", () => drawChart(currentRange));
+    drawChart(currentRange);
+
+    const modal = document.getElementById("terminalModal");
+    const openBtns = [document.getElementById("openTerminal"), document.getElementById("openTerminalHero")];
+    openBtns.forEach(b => b.addEventListener("click", () => modal.classList.add("open")));
+    document.getElementById("closeTerminal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
