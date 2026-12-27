@@ -236,9 +236,53 @@
       50% { transform: translateY(-7px); }
     }
 
-    /* 英文标题：持续转动摆动，触摸/悬停回正 */
-    h1.spin-title {
+    /* 3D 立体舞台与小行星公转 */
+    .title-3d-stage {
+      position: relative;
       display: inline-block;
+      perspective: 900px;
+      margin-bottom: 18px;
+      padding: 18px 34px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 4px -8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(125, 211, 252, 0.24);
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+
+    .orbit-body {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #7dd3fc 55%, #0284c7 100%);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9), 0 0 24px rgba(129, 140, 248, 0.45);
+      transform: rotate(-12deg) translateX(var(--rx, 140px)) rotate(12deg);
+      animation: planetOrbit 7.5s linear infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes planetOrbit {
+      from {
+        transform: rotate(-12deg) rotate(0deg) translateX(var(--rx, 140px)) rotate(0deg);
+      }
+      to {
+        transform: rotate(-12deg) rotate(360deg) translateX(var(--rx, 140px)) rotate(-360deg);
+      }
+    }
+
+    h1.spin-title-3d {
+      display: inline-block;
+      position: relative;
+      z-index: 1;
       font-size: clamp(2.3rem, 6vw, 4.2rem);
       font-weight: 800;
       letter-spacing: 0.11em;
@@ -246,27 +290,27 @@
       background: linear-gradient(180deg, #ffffff 0%, #dbeafe 55%, #64748b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 18px;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
       cursor: pointer;
       touch-action: manipulation;
-      animation: titleSwivel 4.2s ease-in-out infinite;
-      transition: transform 0.25s ease;
+      animation: spin3dHorizontal 6s linear infinite;
+      transition: transform 0.28s ease;
     }
 
-    h1.spin-title:hover,
-    h1.spin-title:active,
-    h1.spin-title.settled {
+    h1.spin-title-3d:hover,
+    h1.spin-title-3d:active,
+    h1.spin-title-3d.settled {
       animation: none;
-      transform: rotate(0deg) scale(1.03);
+      transform: rotateY(0deg) scale(1.03);
     }
 
-    @keyframes titleSwivel {
-      0%   { transform: rotate(-7deg); }
-      50%  { transform: rotate(7deg); }
-      100% { transform: rotate(-7deg); }
+    @keyframes spin3dHorizontal {
+      from { transform: rotateY(0deg); }
+      to   { transform: rotateY(360deg); }
     }
 
-    /* 中文简介：逐字依次跳动，触摸/悬停回正 */
+    /* 中文简介：放慢节奏逐字跳动，触摸/悬停回正 */
     .subtitle {
       max-width: 680px;
       margin: 0 auto 30px;
@@ -279,9 +323,9 @@
 
     .jump-char {
       display: inline-block;
-      animation: charHop 2.8s ease-in-out infinite;
-      animation-delay: calc(var(--idx, 0) * 0.06s);
-      transition: transform 0.2s ease, color 0.2s ease;
+      animation: charHopSlow 5.4s ease-in-out infinite;
+      animation-delay: calc(var(--idx, 0) * 0.11s);
+      transition: transform 0.25s ease, color 0.25s ease;
     }
 
     .subtitle:hover .jump-char,
@@ -292,10 +336,10 @@
       color: #e2e8f0;
     }
 
-    @keyframes charHop {
-      0%, 72%, 100% { transform: translateY(0); }
-      82% { transform: translateY(-7px); color: #e0f2fe; }
-      90% { transform: translateY(1px); }
+    @keyframes charHopSlow {
+      0%, 78%, 100% { transform: translateY(0); }
+      86% { transform: translateY(-5px); color: #e0f2fe; }
+      93% { transform: translateY(1px); }
     }
 
     .hero-actions {
@@ -653,6 +697,7 @@
       .hero { padding-top: 56px; }
       .chart-wrap { height: 280px; }
       #rr .step { margin-left: calc(var(--i) * 2%); }
+      .title-3d-stage { padding: 14px 20px; }
     }
   </style>
 </head>
@@ -707,8 +752,10 @@
           <path d="M16 60H100M16 60L32 51M16 60L32 69" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <div>
-        <h1 class="spin-title" id="heroTitle" title="触摸或悬停可回正">GYRFALCON<br/>ALGO</h1>
+      <div class="title-3d-stage" id="titleStage">
+        <div class="orbit-ring" aria-hidden="true"></div>
+        <div class="orbit-body" id="orbitBody" aria-hidden="true"></div>
+        <h1 class="spin-title-3d" id="heroTitle" title="触摸或悬停可回正">GYRFALCON<br/>ALGO</h1>
       </div>
       <p class="subtitle" id="heroSubtitle" data-text="海东青算法 —— 用冷静的量化框架、极简的风控纪律与清晰的视觉呈现，展示多策略研究体系与工程质感。">海东青算法 —— 用冷静的量化框架、极简的风控纪律与清晰的视觉呈现，展示多策略研究体系与工程质感。</p>
       <div class="hero-actions">
@@ -908,7 +955,6 @@
   </main>
 
   <script>
-    // 英文标题触摸/悬停回正
     const heroTitle = document.getElementById("heroTitle");
     if (heroTitle) {
       const settleTitle = () => heroTitle.classList.add("settled");
@@ -918,7 +964,16 @@
       heroTitle.addEventListener("click", settleTitle);
     }
 
-    // 中文简介拆分为逐字跳动，触摸/悬停回正
+    const titleStage = document.getElementById("titleStage");
+    const orbitBody = document.getElementById("orbitBody");
+    function syncOrbitRadius() {
+      if (!titleStage || !orbitBody) return;
+      const rx = Math.max(85, Math.min(185, titleStage.offsetWidth * 0.56));
+      orbitBody.style.setProperty("--rx", `${rx}px`);
+    }
+    window.addEventListener("resize", syncOrbitRadius);
+    syncOrbitRadius();
+
     const heroSubtitle = document.getElementById("heroSubtitle");
     if (heroSubtitle) {
       const rawText = heroSubtitle.dataset.text || heroSubtitle.textContent;
