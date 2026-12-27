@@ -41,6 +41,35 @@
       overflow-x: hidden;
     }
 
+    /* 全屏背景视频与遮罩 */
+    .bg-video-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: var(--bg);
+      pointer-events: none;
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.42;
+      filter: saturate(0.85) contrast(1.06);
+    }
+
+    .bg-video-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(4, 5, 8, 0.28), rgba(4, 5, 8, 0.84) 72%),
+        linear-gradient(180deg, rgba(4, 5, 8, 0.58) 0%, rgba(4, 5, 8, 0.35) 50%, rgba(4, 5, 8, 0.88) 100%);
+    }
+
     body::before {
       content: "";
       position: fixed;
@@ -236,144 +265,22 @@
       50% { transform: translateY(-7px); }
     }
 
-    /* 3D 立体舞台、粒子光效与小行星公转 */
-    .title-3d-stage {
-      position: relative;
-      display: inline-block;
-      perspective: 950px;
-      margin-bottom: 18px;
-      padding: 20px 38px;
+    h1 {
+      font-size: clamp(2.4rem, 6.2vw, 4.3rem);
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 55%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
     }
 
-    .title-sparkles {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .title-spark {
-      position: absolute;
-      width: var(--s, 4px);
-      height: var(--s, 4px);
-      border-radius: 50%;
-      background: #e0f2fe;
-      box-shadow: 0 0 8px #38bdf8, 0 0 16px #818cf8;
-      opacity: 0;
-      animation: sparkPulse var(--d, 2.6s) ease-in-out var(--delay, 0s) infinite;
-    }
-
-    @keyframes sparkPulse {
-      0%, 100% { opacity: 0; transform: scale(0.5); }
-      50% { opacity: 0.95; transform: scale(1.35); }
-    }
-
-    .orbit-ring {
-      display: none;
-    }
-
-    .orbit-body {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 10px;
-      height: 10px;
-      margin: -5px 0 0 -5px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #7dd3fc 55%, #0284c7 100%);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9), 0 0 24px rgba(129, 140, 248, 0.45);
-      transform: translateX(var(--rx, 140px));
-      animation: planetOrbit 7.5s linear infinite;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    @keyframes planetOrbit {
-      from {
-        transform: rotate(0deg) translateX(var(--rx, 140px)) rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg) translateX(var(--rx, 140px)) rotate(-360deg);
-      }
-    }
-
-    h1.spin-title-3d {
-      display: inline-block;
-      position: relative;
-      z-index: 1;
-      font-size: clamp(2.35rem, 6vw, 4.25rem);
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      line-height: 1.12;
-      color: #eef6ff;
-      -webkit-text-stroke: 1px rgba(186, 230, 253, 0.55);
-      text-shadow:
-        0 1px 0 #94a3b8,
-        0 2px 0 #64748b,
-        0 3px 0 #475569,
-        0 4px 0 #334155,
-        0 5px 0 #1e293b,
-        0 6px 1px rgba(2, 6, 23, 0.75),
-        0 0 18px rgba(56, 189, 248, 0.45),
-        0 0 38px rgba(129, 140, 248, 0.25);
-      transform-style: preserve-3d;
-      backface-visibility: visible;
-      cursor: pointer;
-      touch-action: manipulation;
-      animation: spin3dHorizontal 6s linear infinite;
-      transition: transform 0.28s ease, text-shadow 0.28s ease;
-    }
-
-    h1.spin-title-3d:hover,
-    h1.spin-title-3d:active,
-    h1.spin-title-3d.settled {
-      animation: none;
-      transform: rotateY(0deg) scale(1.03);
-      text-shadow:
-        0 1px 0 #bae6fd,
-        0 2px 0 #7dd3fc,
-        0 3px 0 #38bdf8,
-        0 4px 0 #0284c7,
-        0 5px 0 #1e293b,
-        0 8px 24px rgba(56, 189, 248, 0.65),
-        0 0 42px rgba(129, 140, 248, 0.35);
-    }
-
-    @keyframes spin3dHorizontal {
-      from { transform: rotateY(0deg); }
-      to   { transform: rotateY(360deg); }
-    }
-
-    /* 中文简介：放慢节奏逐字跳动，触摸/悬停回正 */
     .subtitle {
-      max-width: 680px;
+      max-width: 650px;
       margin: 0 auto 30px;
       color: var(--muted);
-      font-size: 0.98rem;
-      line-height: 1.85;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .jump-char {
-      display: inline-block;
-      animation: charHopSlow 5.4s ease-in-out infinite;
-      animation-delay: calc(var(--idx, 0) * 0.11s);
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
-
-    .subtitle:hover .jump-char,
-    .subtitle:active .jump-char,
-    .subtitle.settled .jump-char {
-      animation: none;
-      transform: translateY(0);
-      color: #e2e8f0;
-    }
-
-    @keyframes charHopSlow {
-      0%, 78%, 100% { transform: translateY(0); }
-      86% { transform: translateY(-5px); color: #e0f2fe; }
-      93% { transform: translateY(1px); }
+      font-size: 1rem;
     }
 
     .hero-actions {
@@ -623,6 +530,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    /* 盈亏比阶梯 */
     #rr .in {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -731,11 +639,28 @@
       .hero { padding-top: 56px; }
       .chart-wrap { height: 280px; }
       #rr .step { margin-left: calc(var(--i) * 2%); }
-      .title-3d-stage { padding: 14px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-video-layer { display: none; }
+      .hero-logo-wrap, .ticker-track { animation: none; }
     }
   </style>
 </head>
 <body>
+  <div class="bg-video-layer" aria-hidden="true">
+    <video
+      class="bg-video"
+      src="./1000024206.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    ></video>
+  </div>
+  <div class="bg-video-scrim" aria-hidden="true"></div>
+
   <canvas id="particles"></canvas>
 
   <div class="ticker-bar" aria-label="系统模拟状态">
@@ -786,13 +711,8 @@
           <path d="M16 60H100M16 60L32 51M16 60L32 69" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
-      <div class="title-3d-stage" id="titleStage">
-        <div class="title-sparkles" id="titleSparkles" aria-hidden="true"></div>
-        <div class="orbit-ring" aria-hidden="true"></div>
-        <div class="orbit-body" id="orbitBody" aria-hidden="true"></div>
-        <h1 class="spin-title-3d" id="heroTitle" title="触摸或悬停可回正">GYRFALCON<br/>ALGO</h1>
-      </div>
-      <p class="subtitle" id="heroSubtitle" data-text="海东青算法 —— 用冷静的量化框架、极简的风控纪律与清晰的视觉呈现，展示多策略研究体系与工程质感。">海东青算法 —— 用冷静的量化框架、极简的风控纪律与清晰的视觉呈现，展示多策略研究体系与工程质感。</p>
+      <h1>GYRFALCON<br/>ALGO</h1>
+      <p class="subtitle">海东青算法 —— 用冷静的量化框架、极简的风控纪律与清晰的视觉呈现，展示多策略研究体系与工程质感。</p>
       <div class="hero-actions">
         <a href="#performance" class="btn">查看资金曲线</a>
         <a href="#rr" class="btn btn-ghost">盈亏比阶梯</a>
@@ -990,66 +910,6 @@
   </main>
 
   <script>
-    const heroTitle = document.getElementById("heroTitle");
-    if (heroTitle) {
-      const settleTitle = () => heroTitle.classList.add("settled");
-      const releaseTitle = () => setTimeout(() => heroTitle.classList.remove("settled"), 900);
-      heroTitle.addEventListener("touchstart", settleTitle, { passive: true });
-      heroTitle.addEventListener("touchend", releaseTitle);
-      heroTitle.addEventListener("click", settleTitle);
-    }
-
-    const titleStage = document.getElementById("titleStage");
-    const orbitBody = document.getElementById("orbitBody");
-    function syncOrbitRadius() {
-      if (!titleStage || !orbitBody) return;
-      const rx = Math.max(85, Math.min(185, titleStage.offsetWidth * 0.56));
-      orbitBody.style.setProperty("--rx", `${rx}px`);
-    }
-    window.addEventListener("resize", syncOrbitRadius);
-    syncOrbitRadius();
-
-    const titleSparkles = document.getElementById("titleSparkles");
-    if (titleSparkles) {
-      const spots = [
-        { x: "10%", y: "22%", s: "4px", d: "2.4s", delay: "0s" },
-        { x: "26%", y: "78%", s: "3px", d: "3.1s", delay: "0.6s" },
-        { x: "48%", y: "14%", s: "5px", d: "2.8s", delay: "1.1s" },
-        { x: "68%", y: "82%", s: "3.5px", d: "2.6s", delay: "0.4s" },
-        { x: "86%", y: "28%", s: "4px", d: "3.0s", delay: "1.5s" },
-        { x: "92%", y: "72%", s: "3px", d: "2.5s", delay: "0.9s" }
-      ];
-      spots.forEach(pt => {
-        const el = document.createElement("span");
-        el.className = "title-spark";
-        el.style.left = pt.x;
-        el.style.top = pt.y;
-        el.style.setProperty("--s", pt.s);
-        el.style.setProperty("--d", pt.d);
-        el.style.setProperty("--delay", pt.delay);
-        titleSparkles.appendChild(el);
-      });
-    }
-
-    const heroSubtitle = document.getElementById("heroSubtitle");
-    if (heroSubtitle) {
-      const rawText = heroSubtitle.dataset.text || heroSubtitle.textContent;
-      heroSubtitle.textContent = "";
-      let idx = 0;
-      for (const ch of rawText) {
-        const span = document.createElement("span");
-        span.className = "jump-char";
-        span.style.setProperty("--idx", idx++);
-        span.textContent = ch === " " ? "\u00A0" : ch;
-        heroSubtitle.appendChild(span);
-      }
-      const settleSub = () => heroSubtitle.classList.add("settled");
-      const releaseSub = () => setTimeout(() => heroSubtitle.classList.remove("settled"), 900);
-      heroSubtitle.addEventListener("touchstart", settleSub, { passive: true });
-      heroSubtitle.addEventListener("touchend", releaseSub);
-      heroSubtitle.addEventListener("click", settleSub);
-    }
-
     const pCanvas = document.getElementById("particles");
     const pCtx = pCanvas.getContext("2d");
     let particles = [];
