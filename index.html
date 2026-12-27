@@ -41,7 +41,6 @@
       overflow-x: hidden;
     }
 
-    /* 细腻网格底纹 */
     body::before {
       content: "";
       position: fixed;
@@ -63,7 +62,6 @@
       pointer-events: none;
     }
 
-    /* 顶部跑马灯 */
     .ticker-bar {
       position: relative;
       z-index: 25;
@@ -109,7 +107,6 @@
       to { transform: translateX(-50%); }
     }
 
-    /* 导航栏 */
     header {
       position: sticky;
       top: 0;
@@ -145,7 +142,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 0.88rem;
     }
 
@@ -201,7 +198,6 @@
       padding: 0 20px 88px;
     }
 
-    /* 首屏 */
     .hero {
       padding: 86px 0 58px;
       text-align: center;
@@ -295,7 +291,6 @@
       color: #f8fafc;
     }
 
-    /* 通用区块 */
     section {
       margin-top: 72px;
     }
@@ -338,11 +333,11 @@
       background: var(--surface-hover);
     }
 
-    .chart-card:hover {
+    .chart-card:hover,
+    .contact-card:hover {
       transform: none;
     }
 
-    /* 图表区 */
     .chart-header {
       display: flex;
       flex-wrap: wrap;
@@ -432,7 +427,6 @@
       color: #64748b;
     }
 
-    /* 网格 */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -480,7 +474,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* 时间线 */
     .timeline {
       display: grid;
       gap: 12px;
@@ -518,7 +511,32 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* 交互终端弹窗 */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .email-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+      display: inline-block;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -636,7 +654,6 @@
 <body>
   <canvas id="particles"></canvas>
 
-  <!-- 顶部状态跑马灯 -->
   <div class="ticker-bar" aria-label="系统模拟状态">
     <div class="ticker-track">
       <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
@@ -668,7 +685,7 @@
         <a href="#performance">模拟净值</a>
         <a href="#strategies">策略矩阵</a>
         <a href="#pipeline">执行体系</a>
-        <a href="#changelog">更新日志</a>
+        <a href="#contact">开发者联系</a>
       </nav>
       <button class="btn" id="openTerminal">启动终端</button>
     </div>
@@ -783,7 +800,7 @@
       <div class="timeline">
         <div class="card log-item">
           <span class="log-ver">v3.2</span>
-          <span class="log-text">升级深空玻璃拟态界面、顶部状态跑马灯、净值十字准星气泡与可输入命令的交互终端。</span>
+          <span class="log-text">升级深空玻璃拟态界面、顶部状态跑马灯、净值十字准星气泡、交互终端与开发者邮箱联系入口。</span>
           <span class="log-date">2026-12</span>
         </div>
         <div class="card log-item">
@@ -794,13 +811,33 @@
       </div>
     </section>
 
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">开发者联系</h2>
+          <p class="section-desc">交流页面建议、策略思路或项目合作，可直接发邮件联系。</p>
+        </div>
+      </div>
+      <div class="card contact-card contact-box">
+        <div>
+          <span class="tag">CONTACT</span>
+          <h3>海东青算法 · 开发者邮箱</h3>
+          <p>点击右侧按钮可直接发送邮件，或复制邮箱地址。</p>
+          <span class="email-addr" id="devEmail">zhouyunjie52@gmail.com</span>
+        </div>
+        <div class="contact-actions">
+          <a class="btn" id="mailLink" href="mailto:zhouyunjie52@gmail.com">发送邮件</a>
+          <button class="btn btn-ghost" id="copyEmailBtn" type="button">复制邮箱</button>
+        </div>
+      </div>
+    </section>
+
     <footer>
       <span>© 2026 GYRFALCON ALGO · 海东青算法</span>
       <span>Simulation Showcase Only · No Live Trading</span>
     </footer>
   </main>
 
-  <!-- 交互终端弹窗 -->
   <div class="modal-backdrop" id="terminalModal">
     <div class="terminal">
       <div class="terminal-bar">
@@ -823,7 +860,6 @@
   </div>
 
   <script>
-    // 粒子背景
     const pCanvas = document.getElementById("particles");
     const pCtx = pCanvas.getContext("2d");
     let particles = [];
@@ -877,7 +913,6 @@
     resizeParticles();
     drawParticles();
 
-    // 图表与十字准星交互
     const dataSets = {
       "1M": { labels: ["D1","D4","D7","D10","D13","D16","D19","D22","D25","D27","D29","D30"], values: [1.28,1.29,1.285,1.30,1.312,1.308,1.325,1.33,1.322,1.345,1.358,1.362], sharpe: "2.41", win: "64%" },
       "3M": { labels: ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10","W11","W12"], values: [1.18,1.20,1.19,1.22,1.24,1.23,1.26,1.28,1.275,1.31,1.335,1.362], sharpe: "2.18", win: "61%" },
@@ -916,7 +951,6 @@
 
       cCtx.clearRect(0, 0, w, h);
 
-      // 网格线
       cCtx.strokeStyle = "rgba(255,255,255,0.06)";
       cCtx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
@@ -934,7 +968,6 @@
         label: ds.labels[i]
       }));
 
-      // 渐变填充
       const grad = cCtx.createLinearGradient(0, padY, 0, h - padY);
       grad.addColorStop(0, "rgba(56,189,248,0.32)");
       grad.addColorStop(0.6, "rgba(129,140,248,0.09)");
@@ -955,7 +988,6 @@
       cCtx.fillStyle = grad;
       cCtx.fill();
 
-      // 悬停十字准星与气泡
       if (hoverIdx >= 0 && hoverIdx < pts.length) {
         const p = pts[hoverIdx];
         cCtx.save();
@@ -1022,12 +1054,13 @@
     window.addEventListener("resize", () => drawChart(currentRange));
     drawChart(currentRange);
 
-    // 可交互终端
     const modal = document.getElementById("terminalModal");
     const termBody = document.getElementById("termBody");
     const termInput = document.getElementById("termInput");
     const termForm = document.getElementById("termForm");
     let booted = false;
+
+    const emailText = document.getElementById("devEmail").textContent.trim();
 
     const commands = {
       help: () => [
@@ -1035,6 +1068,7 @@
         "  status      查看模拟引擎运行状态",
         "  strategies  列出当前策略矩阵",
         "  metrics     显示 1Y 模拟核心指标",
+        "  contact     查看开发者邮箱",
         "  clear       清空终端输出"
       ].join("\n"),
       status: () => [
@@ -1052,7 +1086,8 @@
         "模拟最大回撤    : -2.4%",
         "模拟夏普比率    : 2.06",
         "模拟胜率        : 59%"
-      ].join("\n")
+      ].join("\n"),
+      contact: () => `开发者邮箱 : ${emailText}`
     };
 
     function appendLine(text) {
@@ -1099,6 +1134,20 @@
         appendLine(`未知命令：${raw}（输入 help 查看可用命令）`);
       }
       termInput.value = "";
+    });
+
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailText);
+        const oldText = copyBtn.textContent;
+        copyBtn.textContent = "已复制";
+        setTimeout(() => { copyBtn.textContent = oldText; }, 1600);
+      } catch {
+        const oldText = copyBtn.textContent;
+        copyBtn.textContent = "请长按邮箱复制";
+        setTimeout(() => { copyBtn.textContent = oldText; }, 1800);
+      }
     });
   </script>
 </body>
