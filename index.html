@@ -334,7 +334,8 @@
     }
 
     .chart-card:hover,
-    .contact-card:hover {
+    .contact-card:hover,
+    .rr-card:hover {
       transform: none;
     }
 
@@ -466,7 +467,6 @@
       color: var(--muted);
     }
 
-    /* 每一步下方图解 */
     .step-diagram {
       margin-top: 14px;
       padding-top: 12px;
@@ -499,6 +499,71 @@
       font-size: 0.78rem;
       color: #cbd5e1;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* 盈亏比阶梯 */
+    #rr .in {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    #rr label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    #rr input {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      background: rgba(6, 9, 15, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      outline: none;
+    }
+
+    #rr input:focus {
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+
+    #rr .sum {
+      padding: 16px 0;
+      border-block: 1px solid var(--border);
+      line-height: 2;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    #rrSteps {
+      margin-top: 14px;
+    }
+
+    #rr .step {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--ok);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+      margin-left: calc(var(--i) * 4%);
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    #rr .bad {
+      border-left-color: var(--warn);
+    }
+
+    #rr .rr-foot {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
     .contact-box {
@@ -544,6 +609,7 @@
       .nav-links { display: none; }
       .hero { padding-top: 56px; }
       .chart-wrap { height: 280px; }
+      #rr .step { margin-left: calc(var(--i) * 2%); }
     }
   </style>
 </head>
@@ -581,6 +647,7 @@
         <a href="#performance">资金曲线</a>
         <a href="#strategies">策略矩阵</a>
         <a href="#pipeline">执行体系</a>
+        <a href="#rr">盈亏比阶梯</a>
         <a href="#contact">开发者联系</a>
       </nav>
       <a href="#contact" class="btn">联系开发者</a>
@@ -601,7 +668,7 @@
       <p class="subtitle">海东青算法 —— 用冷静的量化框架、极简的风控纪律与清晰的视觉呈现，展示多策略研究体系与工程质感。</p>
       <div class="hero-actions">
         <a href="#performance" class="btn">查看资金曲线</a>
-        <a href="#strategies" class="btn btn-ghost">浏览策略矩阵</a>
+        <a href="#rr" class="btn btn-ghost">盈亏比阶梯</a>
       </div>
       <div class="hero-stats">
         <div class="mini-stat"><div class="k">策略模块</div><div class="v">3 组</div></div>
@@ -679,7 +746,6 @@
         </div>
       </div>
       <div class="grid-4">
-        <!-- STEP 01 -->
         <div class="card">
           <span class="tag">STEP 01</span>
           <h3>信号识别</h3>
@@ -696,7 +762,6 @@
           </div>
         </div>
 
-        <!-- STEP 02 -->
         <div class="card">
           <span class="tag">STEP 02</span>
           <h3>风险定量</h3>
@@ -714,7 +779,6 @@
           </div>
         </div>
 
-        <!-- STEP 03 -->
         <div class="card">
           <span class="tag">STEP 03</span>
           <h3>毫秒执行</h3>
@@ -735,7 +799,6 @@
           </div>
         </div>
 
-        <!-- STEP 04 -->
         <div class="card">
           <span class="tag">STEP 04</span>
           <h3>动态风控</h3>
@@ -750,6 +813,25 @@
             <div class="step-caption">实时监测 → 触线自动降仓</div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="rr">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">盈亏比阶梯</h2>
+          <p class="section-desc">模型推演，不代表实盘业绩，也不保证收益。</p>
+        </div>
+      </div>
+      <div class="card rr-card">
+        <div class="in">
+          <label>订单笔数<input id="rrN" type="number" value="20" min="1"></label>
+          <label>胜率 %<input id="rrP" type="number" value="30" min="0" max="100"></label>
+          <label>盈亏比 1 : R<input id="rrR" type="number" value="5" min="0.1" step="0.1"></label>
+        </div>
+        <div class="sum" id="rrSum" aria-live="polite"></div>
+        <div id="rrSteps"></div>
+        <p class="rr-foot">笔数按长期平均复利估算，未计手续费、滑点、提现和回撤降档。胜率相同，连亏顺序不同，实际路径会差很多。</p>
       </div>
     </section>
 
@@ -1029,6 +1111,25 @@
 
     window.addEventListener("resize", () => drawChart(currentRange));
     drawChart(currentRange);
+
+    (() => {
+      const tiers = [[10, 25, .15], [25, 60, .12], [60, 100, .10], [100, 250, .10]];
+      const $ = id => document.getElementById(id);
+      function draw() {
+        const n = Math.max(1, Math.round(+$('rrN').value || 1));
+        const p = Math.min(1, Math.max(0, (+$('rrP').value || 0) / 100));
+        const R = Math.max(.1, +$('rrR').value || 1);
+        const be = 1 / (1 + R), win = Math.round(n * p), net = +(win * R - (n - win)).toFixed(1);
+        $('rrSum').innerHTML = `保本胜率 <b>${(be * 100).toFixed(1)}%</b><br>${n} 笔中约 ${win} 胜 ${n - win} 负，合计 <b>${net > 0 ? '+' : ''}${net}R</b><br>每笔期望 <b>${(p * R - (1 - p)).toFixed(2)}R</b>`;
+        $('rrSteps').innerHTML = tiers.map(([a, b, f], i) => {
+          const g = p * Math.log(1 + f * R) + (1 - p) * Math.log(1 - f);
+          const t = g > 1e-9 ? `约 ${Math.ceil(Math.log(b / a) / g)} 笔` : '此胜率下长期无法晋级';
+          return `<div class="step${g > 1e-9 ? '' : ' bad'}" style="--i:${i}"><b>${a}U → ${b}U</b><br>单笔风险 ${f * 100}%，${t}</div>`;
+        }).join('');
+      }
+      ['rrN', 'rrP', 'rrR'].forEach(id => $(id).addEventListener('input', draw));
+      draw();
+    })();
 
     const emailText = document.getElementById("devEmail").textContent.trim();
     const copyBtn = document.getElementById("copyEmailBtn");
