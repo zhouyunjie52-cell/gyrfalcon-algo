@@ -773,6 +773,36 @@
     .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .roadmap .phase { font-size: 0.75rem; letter-spacing: 0.3em; color: var(--accent); }
     .glow-line { height: 1px; margin: 70px 0 0; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), rgba(125,211,252,0.6), transparent); }
+    /* v5.1 背景：极光云海（纯 CSS 动态） */
+    .bg-video-layer { display: none; }
+    body::before {
+      content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 15% 10%, rgba(45, 212, 191, 0.20), transparent 60%),
+        radial-gradient(800px 500px at 85% 15%, rgba(125, 211, 252, 0.18), transparent 60%),
+        radial-gradient(1000px 620px at 50% 95%, rgba(212, 175, 55, 0.14), transparent 65%),
+        radial-gradient(600px 400px at 70% 60%, rgba(167, 139, 250, 0.12), transparent 60%),
+        linear-gradient(180deg, #04060b, #070b14 55%, #04060b);
+      animation: auroraDrift 26s ease-in-out infinite alternate;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
+      background-image:
+        radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 32% 68%, #dbeafe, transparent),
+        radial-gradient(1.5px 1.5px at 54% 14%, #fff, transparent),
+        radial-gradient(1px 1px at 71% 42%, #f0d98c, transparent),
+        radial-gradient(1px 1px at 86% 78%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 92% 26%, #dbeafe, transparent),
+        radial-gradient(1px 1px at 44% 86%, #fff, transparent),
+        radial-gradient(1px 1px at 6% 58%, #f0d98c, transparent);
+      background-size: 100% 100%;
+    }
+    @keyframes auroraDrift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 2%, 0) scale(1.08); }
+    }
+    .bg-video-scrim { display: none; }
   </style>
 </head>
 <body>
