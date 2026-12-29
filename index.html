@@ -662,7 +662,7 @@
     #toTop { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(10,13,20,0.85); color: var(--text); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
     #toTop.show { opacity: 1; pointer-events: auto; }
 
-    /* ===== v5.0 界面重设计：海东青 · 冰原金 ===== */
+    /* ===== v5.2 界面（沿用冰原金设计）：海东青 · 冰原金 ===== */
     :root {
       --bg: #05070c;
       --surface: rgba(15, 20, 32, 0.72);
@@ -749,7 +749,7 @@
       .hero-logo-wrap, .ticker-track { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
-    /* ===== v5.0 高级感精修 ===== */
+    /* ===== v5.2 精修 ===== */
     html { scroll-behavior: smooth; }
     body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
     .wrapper { max-width: 1180px; }
@@ -773,7 +773,7 @@
     .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
     .roadmap .phase { font-size: 0.75rem; letter-spacing: 0.3em; color: var(--accent); }
     .glow-line { height: 1px; margin: 70px 0 0; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), rgba(125,211,252,0.6), transparent); }
-    /* v5.1 背景：极光云海（纯 CSS 动态） */
+    /* v5.2 背景：极光云海（纯 CSS 动态） */
     .bg-video-layer { display: none; }
     body::before {
       content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
@@ -803,6 +803,34 @@
       to { transform: translate3d(2%, 2%, 0) scale(1.08); }
     }
     .bg-video-scrim { display: none; }
+
+    /* ===== v5.2 时段感知 + 移动端 ===== */
+    .session-summary { margin-bottom: 16px; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(212,175,55,0.35); background: linear-gradient(120deg, rgba(212,175,55,0.10), rgba(125,211,252,0.07)); font-size: 1rem; line-height: 1.8; }
+    .session-summary b { color: var(--gold-soft); }
+    .card.live { border-color: rgba(52,211,153,0.65); box-shadow: 0 0 0 1px rgba(52,211,153,0.35), 0 14px 38px rgba(0,0,0,0.45); }
+    .card.live-hot { border-color: rgba(251,191,36,0.75); box-shadow: 0 0 0 1px rgba(251,191,36,0.4), 0 14px 38px rgba(0,0,0,0.45); }
+    img, svg, canvas { max-width: 100%; }
+    @media (max-width: 680px) {
+      .wrapper { padding: 0 16px 72px; }
+      .nav { padding: 11px 16px; }
+      .brand { font-size: 0.8rem; letter-spacing: 0.1em; }
+      .btn { min-height: 44px; padding: 10px 16px; }
+      h1 { font-size: clamp(2.5rem, 13vw, 3.4rem); }
+      .subtitle { font-size: 1rem; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .clock-grid, .countdown-grid, .roadmap, .principles { grid-template-columns: 1fr; }
+      .sizing-grid { grid-template-columns: 1fr 1fr; }
+      .sizing-grid label:nth-child(3) { grid-column: 1 / -1; }
+      .sizing-grid input, .sizing-grid select, #rr input { min-height: 44px; font-size: 16px; width: 100%; }
+      .clock-time { font-size: 1.7rem; }
+      .countdown-num { font-size: 1.9rem; }
+      .session-summary { font-size: 0.95rem; }
+      .tab { min-height: 40px; padding: 8px 16px; }
+    }
+    @media (max-width: 380px) {
+      .sizing-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
 </head>
 <body>
@@ -823,15 +851,15 @@
 
   <div class="ticker-bar" aria-label="系统模拟状态">
     <div class="ticker-track">
-      <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
-      <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v5.0</strong></span>
+      <span class="ticker-item"><span class="dot"></span> STATUS <strong class="up">SHOWCASE</strong></span>
+      <span class="ticker-item">DATA <strong class="cyan">DEMO · 演示数据</strong></span>
+      <span class="ticker-item">MODE <strong>SHOWCASE v5.2</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
-      <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
-      <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v5.0</strong></span>
+      <span class="ticker-item"><span class="dot"></span> STATUS <strong class="up">SHOWCASE</strong></span>
+      <span class="ticker-item">DATA <strong class="cyan">DEMO · 演示数据</strong></span>
+      <span class="ticker-item">MODE <strong>SHOWCASE v5.2</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
@@ -879,9 +907,9 @@
       </div>
       <div class="hero-stats">
         <div class="mini-stat"><div class="k">策略模块</div><div class="v">3 组</div></div>
-        <div class="mini-stat"><div class="k">模拟延迟</div><div class="v">1.4 ms</div></div>
+        <div class="mini-stat"><div class="k">数据性质</div><div class="v">演示数据</div></div>
         <div class="mini-stat"><div class="k">风控阈值</div><div class="v">8.5%</div></div>
-        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v5.0</div></div>
+        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v5.2</div></div>
       </div>
     </section>
 
@@ -1049,27 +1077,28 @@
           <p class="section-desc">主攻两个品种：纳指100 与黄金。先看现在是哪个时段，再决定要不要出手。</p>
         </div>
       </div>
+      <div class="session-summary" id="sessionSummary" aria-live="polite">正在判断当前时段…</div>
       <div class="clock-grid">
-        <div class="card">
+        <div class="card" id="cardBJ">
           <span class="tag">BEIJING · 北京时间</span>
           <div class="clock-time" id="clockBJ">--:--:--</div>
           <span class="session-pill" id="sessionBJ">—</span>
           <p style="margin-top:10px">亚盘偏震荡，欧盘开始有方向，美盘定生死。</p>
         </div>
-        <div class="card">
+        <div class="card" id="cardNY">
           <span class="tag">NEW YORK · 纽约时间</span>
           <div class="clock-time" id="clockNY">--:--:--</div>
           <span class="session-pill" id="sessionNY">—</span>
           <p style="margin-top:10px">纳指100 常规时段 09:30–16:00（纽约），开盘与尾盘波动最大。</p>
         </div>
-        <div class="card">
-          <span class="tag">GOLD · 黄金</span>
-          <div class="clock-time" id="clockGold">XAU/USD</div>
+        <div class="card" id="cardGold">
+          <span class="tag">GOLD · 伦敦时间</span>
+          <div class="clock-time" id="clockGold">--:--:--</div>
           <span class="session-pill" id="sessionGold">—</span>
           <p style="margin-top:10px">黄金近乎全天交易，伦敦与纽约重叠时段流动性最好。</p>
         </div>
       </div>
-      <div class="disclaimer">时段提示按常规交易时间估算，未计节假日与夏令时切换当周的特殊安排；下单前以交易平台时间为准。</div>
+      <div class="disclaimer">时段按纽约/伦敦/北京当地时间自动判断，夏令时由浏览器时区库自动处理；未计节假日与特殊安排，下单前以交易平台时间为准。本页不接实时行情，不显示实时报价。</div>
     </section>
 
     <section id="sizing">
@@ -1081,15 +1110,15 @@
       </div>
       <div class="card">
         <div class="sizing-grid">
-          <label>账户资金（USD）<input id="szCapital" type="number" value="10000" min="0"></label>
-          <label>单笔风险 %<input id="szRisk" type="number" value="1" min="0" step="0.1"></label>
+          <label>账户资金（USD）<input id="szCapital" type="number" inputmode="decimal" value="10000" min="0"></label>
+          <label>单笔风险 %<input id="szRisk" type="number" inputmode="decimal" value="1" min="0" step="0.1"></label>
           <label>品种
             <select id="szSymbol">
-              <option value="nas">纳指100（1点=1USD/0.01手起）</option>
-              <option value="gold">黄金 XAUUSD（1USD=1USD/0.01手起）</option>
+              <option value="nas">纳指100（1.00手每点≈1 USD）</option>
+              <option value="gold">黄金 XAUUSD（1.00手每1 USD≈100 USD）</option>
             </select>
           </label>
-          <label>止损距离（点 / USD）<input id="szStop" type="number" value="50" min="0" step="0.1"></label>
+          <label>止损距离（点 / USD）<input id="szStop" type="number" inputmode="decimal" value="50" min="0" step="0.1"></label>
         </div>
         <div class="sizing-result" id="szResult" aria-live="polite"></div>
         <div class="disclaimer">按常见 CFD 合约估算：纳指100 每 1.00 手每点约 1 USD，黄金每 1.00 手每 1 USD 约 100 USD。不同平台合约规格不同，请以你的平台为准；本工具不构成投资建议。</div>
@@ -1151,7 +1180,7 @@
         </div>
       </div>
       <div class="roadmap">
-        <div class="card"><div class="phase">PHASE 01 · 已上线</div><h3>策略展示</h3><p>资金曲线、策略矩阵、仓位计算器与市场时钟，v5.0 高级感界面。</p></div>
+        <div class="card"><div class="phase">PHASE 01 · 已上线</div><h3>策略展示</h3><p>资金曲线、策略矩阵、仓位计算器与市场时钟，v5.2 时段感知界面。</p></div>
         <div class="card"><div class="phase">PHASE 02 · 进行中</div><h3>实时行情接入</h3><p>纳指100与黄金实时报价、时段提醒，让页面从静态展示变成活的看板。</p></div>
         <div class="card"><div class="phase">PHASE 03 · 规划中</div><h3>信号与复盘</h3><p>策略信号记录、交易日志与复盘统计，用数据代替感觉。</p></div>
         <div class="card"><div class="phase">PHASE 04 · 远景</div><h3>自动巡检与预警</h3><p>网站与策略状态自动巡检，异常第一时间预警——先活下来，再谈收益。</p></div>
@@ -1196,7 +1225,7 @@
 
     <footer>
       <span>© 2026 GYRFALCON ALGO · 海东青算法</span>
-      <span>Simulation Showcase Only · No Live Trading · v5.0 高级感精修 · 倒计时与进化路线</span>
+      <span>Simulation Showcase Only · No Live Trading · v5.2 时段感知 · 市场时钟与开盘倒计时</span>
     </footer>
   </main>
 
@@ -1472,35 +1501,122 @@
     })();
 
     // 市场时钟
+    // 市场时钟 + 开盘倒计时（v5.2 时段感知；夏令时由 Intl 时区库自动处理）
     (() => {
-      const fmt = tz => new Intl.DateTimeFormat("zh-CN", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-      const parts = tz => {
+      // market-helpers-start
+      const TZ = { bj: "Asia/Shanghai", ny: "America/New_York", london: "Europe/London" };
+      const WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      function partsIn(tz, date) {
         const p = {};
-        new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
-          .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
-        return { day: p.weekday, mins: (+p.hour % 24) * 60 + (+p.minute) };
+        new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
+          .formatToParts(date).forEach(x => { p[x.type] = x.value; });
+        const hour = (+p.hour) % 24;
+        return { y: +p.year, m: +p.month, d: +p.day, wd: WD[p.weekday], hour, minute: +p.minute, second: +p.second, mins: hour * 60 + (+p.minute) };
+      }
+      // 把某时区的墙上时间换算成 UTC 时间戳（迭代求偏移，自动含夏令时）
+      function zonedToUtc(y, m, d, H, M, tz) {
+        let utc = Date.UTC(y, m - 1, d, H, M, 0);
+        for (let i = 0; i < 3; i++) {
+          const p = partsIn(tz, new Date(utc));
+          const asUtc = Date.UTC(p.y, p.m - 1, p.d, p.hour, p.minute, p.second);
+          const diff = Date.UTC(y, m - 1, d, H, M, 0) - asUtc;
+          if (!diff) break;
+          utc += diff;
+        }
+        return utc;
+      }
+      // 下一个纽约工作日 H:M（周末自动顺延）
+      function nextNyWeekday(now, H, M) {
+        const ny = partsIn(TZ.ny, now);
+        for (let add = 0; add < 8; add++) {
+          const base = new Date(Date.UTC(ny.y, ny.m - 1, ny.d + add));
+          const wd = base.getUTCDay();
+          if (wd === 0 || wd === 6) continue;
+          const t = zonedToUtc(base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate(), H, M, TZ.ny);
+          if (t > now.getTime()) return t;
+        }
+        return now.getTime();
+      }
+      function marketState(now) {
+        const bj = partsIn(TZ.bj, now), ny = partsIn(TZ.ny, now), ld = partsIn(TZ.london, now);
+        const nyWeekday = ny.wd >= 1 && ny.wd <= 5;
+        const nasdaqOpen = nyWeekday && ny.mins >= 570 && ny.mins < 960; // 纽约 09:30–16:00
+        const nasdaqHot = nasdaqOpen && (ny.mins < 630 || ny.mins >= 900); // 开盘/尾盘
+        const europeOpen = ld.wd >= 1 && ld.wd <= 5 && ld.mins >= 480 && ld.mins < 990; // 伦敦 08:00–16:30
+        const asiaOpen = bj.wd >= 1 && bj.wd <= 5 && bj.mins >= 540 && bj.mins < 900; // 北京 09:00–15:00
+        // 黄金近乎全天：周六全天休，周日纽约 18:00 后开，周五纽约 17:00 后休（近似）
+        const goldTrading = !(ny.wd === 6 || (ny.wd === 0 && ny.mins < 1080) || (ny.wd === 5 && ny.mins >= 1020));
+        const goldActive = goldTrading && nyWeekday && ny.mins >= 480 && ny.mins < 720; // 纽约 08:00–12:00 伦敦纽约重叠
+        const session = nasdaqOpen ? "美盘" : europeOpen ? "欧盘" : asiaOpen ? "亚盘" : goldTrading ? "夜盘间隙" : "周末休市";
+        return { bj, ny, ld, nyWeekday, nasdaqOpen, nasdaqHot, europeOpen, asiaOpen, goldTrading, goldActive, session };
+      }
+      // market-helpers-end
+
+      const $ = id => document.getElementById(id);
+      const fmtClock = tz => new Intl.DateTimeFormat("zh-CN", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+      const fmtBj = ts => new Intl.DateTimeFormat("zh-CN", { timeZone: TZ.bj, month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(ts));
+      const fmtDur = ms => {
+        const t = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(t / 3600)).padStart(2, "0");
+        const m = String(Math.floor(t % 3600 / 60)).padStart(2, "0");
+        const sec = String(t % 60).padStart(2, "0");
+        return h + ":" + m + ":" + sec;
       };
-      const setPill = (id, text, cls) => { const el = document.getElementById(id); el.textContent = text; el.className = "session-pill" + (cls ? " " + cls : ""); };
+      const setPill = (id, text, cls) => { const el = $(id); if (el) { el.textContent = text; el.className = "session-pill" + (cls ? " " + cls : ""); } };
+      const setCard = (id, cls) => { const el = $(id); if (el) el.classList.toggle("live", cls === "live"), el.classList.toggle("live-hot", cls === "live-hot"); };
+
       function tick() {
         const now = new Date();
-        document.getElementById("clockBJ").textContent = fmt("Asia/Shanghai").format(now);
-        document.getElementById("clockNY").textContent = fmt("America/New_York").format(now);
-        const bj = parts("Asia/Shanghai"), ny = parts("America/New_York");
-        const weekend = d => d === "Sat" || d === "Sun";
-        // 纳指常规时段 09:30-16:00 纽约
-        if (weekend(ny.day)) setPill("sessionNY", "周末休市", "");
-        else if (ny.mins >= 570 && ny.mins < 960) setPill("sessionNY", (ny.mins < 630 || ny.mins >= 900) ? "美盘进行中 · 高波动时段" : "美盘进行中", (ny.mins < 630 || ny.mins >= 900) ? "hot" : "open");
-        else if (ny.mins >= 240 && ny.mins < 570) setPill("sessionNY", "盘前时段", "");
-        else setPill("sessionNY", "美股休市", "");
-        // 北京时间时段粗分
-        if (weekend(bj.day)) setPill("sessionBJ", "周末", "");
-        else if (bj.mins >= 540 && bj.mins < 900) setPill("sessionBJ", "亚盘时段", "open");
-        else if (bj.mins >= 900 && bj.mins < 1260) setPill("sessionBJ", "欧盘时段", "open");
-        else setPill("sessionBJ", "美盘 / 夜盘时段", "hot");
-        // 黄金：工作日近乎全天，伦敦-纽约重叠约 20:00-24:00 北京（夏令时）
-        if (weekend(bj.day)) setPill("sessionGold", "周末休市", "");
-        else if (bj.mins >= 1200) setPill("sessionGold", "伦敦纽约重叠 · 流动性最佳", "hot");
-        else setPill("sessionGold", "交易中", "open");
+        const st = marketState(now);
+        if ($("clockBJ")) $("clockBJ").textContent = fmtClock(TZ.bj).format(now);
+        if ($("clockNY")) $("clockNY").textContent = fmtClock(TZ.ny).format(now);
+        if ($("clockGold")) $("clockGold").textContent = fmtClock(TZ.london).format(now);
+
+        setPill("sessionBJ", "当前：" + st.session + "时段", st.session === "周末休市" ? "" : st.session === "美盘" ? "hot" : "open");
+        setCard("cardBJ", st.asiaOpen && !st.europeOpen && !st.nasdaqOpen ? "live" : "");
+
+        if (!st.nyWeekday) setPill("sessionNY", "纳指100 · 周末休市", "");
+        else if (st.nasdaqOpen) setPill("sessionNY", st.nasdaqHot ? "纳指100 · 交易中（高波动）" : "纳指100 · 交易中", st.nasdaqHot ? "hot" : "open");
+        else if (st.ny.mins >= 240 && st.ny.mins < 570) setPill("sessionNY", "纳指100 · 盘前时段", "");
+        else setPill("sessionNY", "纳指100 · 休市", "");
+        setCard("cardNY", st.nasdaqHot ? "live-hot" : st.nasdaqOpen ? "live" : "");
+
+        if (!st.goldTrading) setPill("sessionGold", "黄金 · 休市", "");
+        else if (st.goldActive) setPill("sessionGold", "黄金 · 伦敦纽约重叠，流动性最佳", "hot");
+        else setPill("sessionGold", "黄金 · 交易中", "open");
+        setCard("cardGold", st.goldActive ? "live-hot" : st.goldTrading ? "live" : "");
+
+        const nextOpen = nextNyWeekday(now, 9, 30);
+        const summary = $("sessionSummary");
+        if (summary) {
+          summary.innerHTML = "当前时段：<b>" + st.session + "</b> · 纳指100 " +
+            (st.nasdaqOpen ? "<b>交易中</b>" : "休市，下次开盘 " + fmtBj(nextOpen) + "（北京时间）") +
+            " · 黄金 " + (!st.goldTrading ? "休市" : st.goldActive ? "<b>活跃时段</b>" : "交易中") +
+            "。先看时段，再决定要不要出手。";
+        }
+
+        const us = $("cdUS"), usNote = $("cdUSNote"), gold = $("cdGold"), goldNote = $("cdGoldNote");
+        if (us) {
+          if (st.nasdaqOpen) {
+            const closeTs = zonedToUtc(st.ny.y, st.ny.m, st.ny.d, 16, 0, TZ.ny);
+            us.textContent = "交易中";
+            usNote.textContent = "美股正在交易，距收盘约 " + fmtDur(closeTs - now.getTime()) + "。";
+          } else {
+            us.textContent = fmtDur(nextOpen - now.getTime());
+            usNote.textContent = "下次开盘 " + fmtBj(nextOpen) + "（北京时间）· 纽约 09:30，周末顺延。";
+          }
+        }
+        if (gold) {
+          if (st.goldActive) {
+            const endTs = zonedToUtc(st.ny.y, st.ny.m, st.ny.d, 12, 0, TZ.ny);
+            gold.textContent = "活跃中";
+            goldNote.textContent = "伦敦与纽约交叠，距活跃时段结束约 " + fmtDur(endTs - now.getTime()) + "。";
+          } else {
+            const nextGold = nextNyWeekday(now, 8, 0);
+            gold.textContent = fmtDur(nextGold - now.getTime());
+            goldNote.textContent = "距下个黄金活跃时段 " + fmtBj(nextGold) + "（北京时间）· 纽约 08:00–12:00。";
+          }
+        }
       }
       tick(); setInterval(tick, 1000);
     })();
@@ -1517,12 +1633,15 @@
         if (!cap || !riskUsd || !stop) { $("szResult").innerHTML = "填好资金、风险和止损距离，这里会算出建议手数。"; return; }
         const lots = riskUsd / (stop * perLot);
         const lotsFloor = Math.floor(lots * 100) / 100;
+        const actualRisk = lotsFloor * stop * perLot;
         $("szResult").innerHTML =
           `这一笔最多亏 <b>${riskUsd.toFixed(2)} USD</b>（资金的 ${riskPct}%）<br>` +
           `止损 ${stop} ${$("szSymbol").value === "gold" ? "USD" : "点"} 时，建议手数约 <b>${lotsFloor.toFixed(2)} 手</b>` +
-          (lotsFloor < 0.01 ? `<br>⚠ 不足最小 0.01 手：要么缩小止损距离，要么这笔不做。` : "");
+          (lotsFloor >= 0.01 ? `，按此手数实际风险约 <b>${actualRisk.toFixed(2)} USD</b>` : "") +
+          (lotsFloor < 0.01 ? `<br>⚠ 不足最小 0.01 手：要么缩小止损距离，要么这笔不做。` : "") +
+          (riskPct > 2 ? `<br>⚠ 单笔风险 ${riskPct}% 已超过纪律上限 1%–2%，海东青先活下来。` : "");
       }
-      ["szCapital", "szRisk", "szSymbol", "szStop"].forEach(id => $(id).addEventListener("input", calc));
+      ["szCapital", "szRisk", "szSymbol", "szStop"].forEach(id => { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
       calc();
     })();
 
@@ -1544,52 +1663,6 @@
       els.forEach(el => io.observe(el));
     })();
 
-
-    // 开盘倒计时
-    (() => {
-      const fmt = ms => {
-        if (ms < 0) ms = 0;
-        const t = Math.floor(ms / 1000);
-        const h = String(Math.floor(t / 3600)).padStart(2, "0");
-        const m = String(Math.floor(t % 3600 / 60)).padStart(2, "0");
-        const sec = String(t % 60).padStart(2, "0");
-        return h + ":" + m + ":" + sec;
-      };
-      const nyParts = d => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(d).reduce((a, p) => (a[p.type] = p.value, a), {});
-      const tick = () => {
-        const now = new Date();
-        const p = nyParts(now);
-        const mins = (+p.hour) * 60 + (+p.minute);
-        const open = 9 * 60 + 30, close = 16 * 60;
-        const us = document.getElementById("cdUS"), usNote = document.getElementById("cdUSNote");
-        const gold = document.getElementById("cdGold"), goldNote = document.getElementById("cdGoldNote");
-        if (!us) return;
-        const weekend = p.weekday === "Sat" || p.weekday === "Sun";
-        if (!weekend && mins >= open && mins < close) {
-          us.textContent = "交易中";
-          usNote.textContent = "美股正在交易，距收盘约 " + fmt((close - mins) * 60000 - (+p.second) * 1000) + "。";
-        } else {
-          let wait = (open - mins) * 60000 - (+p.second) * 1000;
-          if (wait < 0) wait += 86400000;
-          if (p.weekday === "Fri" && mins >= close) wait += 2 * 86400000;
-          if (p.weekday === "Sat") wait += 86400000;
-          us.textContent = fmt(wait);
-          usNote.textContent = "按纽约时间 09:30 开盘计算（周末顺延）。";
-        }
-        const bj = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now).reduce((a, x) => (a[x.type] = x.value, a), {});
-        const bjMins = (+bj.hour) * 60 + (+bj.minute);
-        if (bjMins >= 15 * 60 && bjMins < 23 * 60) {
-          gold.textContent = "活跃中";
-          goldNote.textContent = "北京时间 15:00–23:00，伦敦与纽约交叠，黄金波动最活跃。";
-        } else {
-          let wait = (15 * 60 - bjMins) * 60000;
-          if (wait < 0) wait += 86400000;
-          gold.textContent = fmt(wait);
-          goldNote.textContent = "距北京时间 15:00 黄金活跃时段。";
-        }
-      };
-      tick(); setInterval(tick, 1000);
-    })();
 
     const emailText = document.getElementById("devEmail").textContent.trim();
     const copyBtn = document.getElementById("copyEmailBtn");
