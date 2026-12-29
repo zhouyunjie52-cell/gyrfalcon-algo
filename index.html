@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GYRFALCON ALGO | 海东青算法</title>
+  <meta name="description" content="海东青算法 GYRFALCON ALGO —— 冷静的量化框架、极简的风控纪律。动量、波动率与均值回归三策略矩阵，专注纳指100与黄金。" />
+  <meta name="theme-color" content="#040508" />
+  <meta property="og:title" content="GYRFALCON ALGO | 海东青算法" />
+  <meta property="og:description" content="量化 · 纪律 · 精确。先活下来，再谈收益。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M12 32H50M12 32L20 27M12 32L20 37' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #040508;
@@ -641,6 +647,21 @@
       #rr .step { margin-left: calc(var(--i) * 2%); }
     }
 
+    .clock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .clock-time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.9rem; font-weight: 700; letter-spacing: 0.04em; margin: 6px 0 2px; }
+    .session-pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--border-strong); color: var(--muted); }
+    .session-pill.open { color: #052e22; background: var(--ok); border-color: var(--ok); font-weight: 700; }
+    .session-pill.hot { color: #2a1a02; background: var(--warn); border-color: var(--warn); font-weight: 700; }
+    .sizing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .sizing-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+    .sizing-grid input, .sizing-grid select { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 10px 12px; font-size: 1rem; }
+    .sizing-result { font-size: 1.02rem; line-height: 1.9; }
+    .sizing-result b { color: #7dd3fc; }
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .principle-num { font-family: ui-monospace, Menlo, monospace; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.18em; }
+    #toTop { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(10,13,20,0.85); color: var(--text); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    #toTop.show { opacity: 1; pointer-events: auto; }
+
     @media (prefers-reduced-motion: reduce) {
       .bg-video-layer { display: none; }
       .hero-logo-wrap, .ticker-track { animation: none; }
@@ -667,13 +688,13 @@
     <div class="ticker-track">
       <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
       <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v3.2</strong></span>
+      <span class="ticker-item">MODE <strong>SIMULATION v3.3</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
       <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
       <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v3.2</strong></span>
+      <span class="ticker-item">MODE <strong>SIMULATION v3.3</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
@@ -695,6 +716,8 @@
         <a href="#strategies">策略矩阵</a>
         <a href="#pipeline">执行体系</a>
         <a href="#rr">盈亏比阶梯</a>
+        <a href="#market">市场时钟</a>
+        <a href="#sizing">仓位计算</a>
         <a href="#contact">开发者联系</a>
       </nav>
       <a href="#contact" class="btn">联系开发者</a>
@@ -721,7 +744,7 @@
         <div class="mini-stat"><div class="k">策略模块</div><div class="v">3 组</div></div>
         <div class="mini-stat"><div class="k">模拟延迟</div><div class="v">1.4 ms</div></div>
         <div class="mini-stat"><div class="k">风控阈值</div><div class="v">8.5%</div></div>
-        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v3.2</div></div>
+        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v3.3</div></div>
       </div>
     </section>
 
@@ -882,6 +905,75 @@
       </div>
     </section>
 
+    <section id="market">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">市场时钟</h2>
+          <p class="section-desc">主攻两个品种：纳指100 与黄金。先看现在是哪个时段，再决定要不要出手。</p>
+        </div>
+      </div>
+      <div class="clock-grid">
+        <div class="card">
+          <span class="tag">BEIJING · 北京时间</span>
+          <div class="clock-time" id="clockBJ">--:--:--</div>
+          <span class="session-pill" id="sessionBJ">—</span>
+          <p style="margin-top:10px">亚盘偏震荡，欧盘开始有方向，美盘定生死。</p>
+        </div>
+        <div class="card">
+          <span class="tag">NEW YORK · 纽约时间</span>
+          <div class="clock-time" id="clockNY">--:--:--</div>
+          <span class="session-pill" id="sessionNY">—</span>
+          <p style="margin-top:10px">纳指100 常规时段 09:30–16:00（纽约），开盘与尾盘波动最大。</p>
+        </div>
+        <div class="card">
+          <span class="tag">GOLD · 黄金</span>
+          <div class="clock-time" id="clockGold">XAU/USD</div>
+          <span class="session-pill" id="sessionGold">—</span>
+          <p style="margin-top:10px">黄金近乎全天交易，伦敦与纽约重叠时段流动性最好。</p>
+        </div>
+      </div>
+      <div class="disclaimer">时段提示按常规交易时间估算，未计节假日与夏令时切换当周的特殊安排；下单前以交易平台时间为准。</div>
+    </section>
+
+    <section id="sizing">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">仓位计算器</h2>
+          <p class="section-desc">先定这一笔最多亏多少，再反推下多少手。纪律不是感觉，是算术。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sizing-grid">
+          <label>账户资金（USD）<input id="szCapital" type="number" value="10000" min="0"></label>
+          <label>单笔风险 %<input id="szRisk" type="number" value="1" min="0" step="0.1"></label>
+          <label>品种
+            <select id="szSymbol">
+              <option value="nas">纳指100（1点=1USD/0.01手起）</option>
+              <option value="gold">黄金 XAUUSD（1USD=1USD/0.01手起）</option>
+            </select>
+          </label>
+          <label>止损距离（点 / USD）<input id="szStop" type="number" value="50" min="0" step="0.1"></label>
+        </div>
+        <div class="sizing-result" id="szResult" aria-live="polite"></div>
+        <div class="disclaimer">按常见 CFD 合约估算：纳指100 每 1.00 手每点约 1 USD，黄金每 1.00 手每 1 USD 约 100 USD。不同平台合约规格不同，请以你的平台为准；本工具不构成投资建议。</div>
+      </div>
+    </section>
+
+    <section id="discipline">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">海东青纪律</h2>
+          <p class="section-desc">海东青不追每一只猎物。它等风，等高度，等一击必中的那一下。</p>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="card"><div class="principle-num">RULE 01</div><h3>先活下来</h3><p>单笔风险有上限，回撤有熔断。账户活着，机会永远有；账户没了，看对方向也没用。</p></div>
+        <div class="card"><div class="principle-num">RULE 02</div><h3>只做看得懂的</h3><p>纳指100 与黄金，两个品种做深做透。看不懂的行情不参与，错过不亏钱。</p></div>
+        <div class="card"><div class="principle-num">RULE 03</div><h3>盈亏比优先</h3><p>胜率可以低，盈亏比不能差。用阶梯思维管理每一笔，让利润自己奔跑。</p></div>
+        <div class="card"><div class="principle-num">RULE 04</div><h3>复盘不复仇</h3><p>连亏之后不加倍报复。停下来，记录，复盘——情绪是最大的滑点。</p></div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="section-head">
         <div>
@@ -905,9 +997,11 @@
 
     <footer>
       <span>© 2026 GYRFALCON ALGO · 海东青算法</span>
-      <span>Simulation Showcase Only · No Live Trading</span>
+      <span>Simulation Showcase Only · No Live Trading · v3.3 市场时钟 + 仓位计算器</span>
     </footer>
   </main>
+
+  <button id="toTop" type="button" aria-label="回到顶部">↑</button>
 
   <script>
     const pCanvas = document.getElementById("particles");
@@ -1176,6 +1270,68 @@
       }
       ['rrN', 'rrP', 'rrR'].forEach(id => $(id).addEventListener('input', draw));
       draw();
+    })();
+
+    // 市场时钟
+    (() => {
+      const fmt = tz => new Intl.DateTimeFormat("zh-CN", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+      const parts = tz => {
+        const p = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "numeric", hour12: false })
+          .formatToParts(new Date()).forEach(x => { p[x.type] = x.value; });
+        return { day: p.weekday, mins: (+p.hour % 24) * 60 + (+p.minute) };
+      };
+      const setPill = (id, text, cls) => { const el = document.getElementById(id); el.textContent = text; el.className = "session-pill" + (cls ? " " + cls : ""); };
+      function tick() {
+        const now = new Date();
+        document.getElementById("clockBJ").textContent = fmt("Asia/Shanghai").format(now);
+        document.getElementById("clockNY").textContent = fmt("America/New_York").format(now);
+        const bj = parts("Asia/Shanghai"), ny = parts("America/New_York");
+        const weekend = d => d === "Sat" || d === "Sun";
+        // 纳指常规时段 09:30-16:00 纽约
+        if (weekend(ny.day)) setPill("sessionNY", "周末休市", "");
+        else if (ny.mins >= 570 && ny.mins < 960) setPill("sessionNY", (ny.mins < 630 || ny.mins >= 900) ? "美盘进行中 · 高波动时段" : "美盘进行中", (ny.mins < 630 || ny.mins >= 900) ? "hot" : "open");
+        else if (ny.mins >= 240 && ny.mins < 570) setPill("sessionNY", "盘前时段", "");
+        else setPill("sessionNY", "美股休市", "");
+        // 北京时间时段粗分
+        if (weekend(bj.day)) setPill("sessionBJ", "周末", "");
+        else if (bj.mins >= 540 && bj.mins < 900) setPill("sessionBJ", "亚盘时段", "open");
+        else if (bj.mins >= 900 && bj.mins < 1260) setPill("sessionBJ", "欧盘时段", "open");
+        else setPill("sessionBJ", "美盘 / 夜盘时段", "hot");
+        // 黄金：工作日近乎全天，伦敦-纽约重叠约 20:00-24:00 北京（夏令时）
+        if (weekend(bj.day)) setPill("sessionGold", "周末休市", "");
+        else if (bj.mins >= 1200) setPill("sessionGold", "伦敦纽约重叠 · 流动性最佳", "hot");
+        else setPill("sessionGold", "交易中", "open");
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+
+    // 仓位计算器
+    (() => {
+      const $ = id => document.getElementById(id);
+      function calc() {
+        const cap = Math.max(0, +$("szCapital").value || 0);
+        const riskPct = Math.max(0, +$("szRisk").value || 0);
+        const stop = Math.max(0, +$("szStop").value || 0);
+        const perLot = $("szSymbol").value === "gold" ? 100 : 1; // 每1手每单位距离的USD
+        const riskUsd = cap * riskPct / 100;
+        if (!cap || !riskUsd || !stop) { $("szResult").innerHTML = "填好资金、风险和止损距离，这里会算出建议手数。"; return; }
+        const lots = riskUsd / (stop * perLot);
+        const lotsFloor = Math.floor(lots * 100) / 100;
+        $("szResult").innerHTML =
+          `这一笔最多亏 <b>${riskUsd.toFixed(2)} USD</b>（资金的 ${riskPct}%）<br>` +
+          `止损 ${stop} ${$("szSymbol").value === "gold" ? "USD" : "点"} 时，建议手数约 <b>${lotsFloor.toFixed(2)} 手</b>` +
+          (lotsFloor < 0.01 ? `<br>⚠ 不足最小 0.01 手：要么缩小止损距离，要么这笔不做。` : "");
+      }
+      ["szCapital", "szRisk", "szSymbol", "szStop"].forEach(id => $(id).addEventListener("input", calc));
+      calc();
+    })();
+
+    // 回到顶部
+    (() => {
+      const btn = document.getElementById("toTop");
+      window.addEventListener("scroll", () => btn.classList.toggle("show", window.scrollY > 600), { passive: true });
+      btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     })();
 
     const emailText = document.getElementById("devEmail").textContent.trim();
