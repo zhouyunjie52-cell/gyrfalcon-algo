@@ -662,9 +662,92 @@
     #toTop { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(10,13,20,0.85); color: var(--text); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
     #toTop.show { opacity: 1; pointer-events: auto; }
 
+    /* ===== v4.0 界面重设计：海东青 · 冰原金 ===== */
+    :root {
+      --bg: #05070c;
+      --surface: rgba(15, 20, 32, 0.72);
+      --border: rgba(212, 175, 55, 0.16);
+      --border-strong: rgba(212, 175, 55, 0.42);
+      --text: #f5f1e6;
+      --muted: #9aa3b5;
+      --accent: #7dd3fc;
+      --gold: #d4af37;
+      --gold-soft: #f0d98c;
+    }
+    body {
+      background:
+        radial-gradient(1000px 560px at 12% -8%, rgba(125, 211, 252, 0.14), transparent 60%),
+        radial-gradient(820px 500px at 90% 4%, rgba(212, 175, 55, 0.12), transparent 60%),
+        radial-gradient(700px 700px at 50% 110%, rgba(56, 189, 248, 0.07), transparent 65%),
+        var(--bg);
+    }
+    .ticker-bar { background: rgba(8, 10, 16, 0.92); border-bottom: 1px solid rgba(212,175,55,0.28); letter-spacing: 0.06em; }
+    header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5,7,12,0.55); border-bottom: 1px solid rgba(212,175,55,0.14); }
+    .brand { letter-spacing: 0.22em; font-weight: 700; }
+    .nav-links a { position: relative; padding: 4px 2px; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: linear-gradient(90deg, var(--gold), var(--accent)); transition: width 0.25s; }
+    .nav-links a:hover::after { width: 100%; }
+    .btn {
+      background: linear-gradient(135deg, #e8c766, #b8912a);
+      color: #1a1405; border: none; border-radius: 999px; font-weight: 700;
+      box-shadow: 0 6px 22px rgba(212,175,55,0.28);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212,175,55,0.4); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border-strong); box-shadow: none; }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
+    .hero { padding-top: 92px; }
+    .badge { border: 1px solid rgba(212,175,55,0.4); color: var(--gold-soft); background: rgba(212,175,55,0.07); letter-spacing: 0.28em; }
+    h1 {
+      font-size: clamp(3rem, 9vw, 6.2rem); letter-spacing: 0.06em; line-height: 1.02;
+      background: linear-gradient(180deg, #ffffff 20%, #dbeafe 55%, #d4af37 115%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+      filter: drop-shadow(0 10px 34px rgba(56,189,248,0.22));
+    }
+    .subtitle { font-size: 1.12rem; color: #c3cad9; max-width: 720px; }
+    .hero-stats { gap: 14px; }
+    .mini-stat {
+      background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+      border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .mini-stat .v { color: var(--gold-soft); font-size: 1.35rem; }
+    section { padding-top: 84px; }
+    .section-title { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: 0.04em; display: flex; align-items: center; gap: 16px; }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212,175,55,0.55), transparent); }
+    .section-desc { color: var(--muted); }
+    .card {
+      background: linear-gradient(165deg, rgba(255,255,255,0.05), rgba(15,20,32,0.72) 55%);
+      border: 1px solid var(--border); border-radius: 20px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.45); box-shadow: 0 18px 44px rgba(0,0,0,0.45), 0 0 0 1px rgba(212,175,55,0.08); }
+    .tag { color: var(--gold-soft); border: 1px solid rgba(212,175,55,0.35); background: rgba(212,175,55,0.07); letter-spacing: 0.22em; }
+    .card h3 { font-size: 1.22rem; }
+    .metric-value { font-size: 1.5rem; }
+    .tab { border-radius: 999px; }
+    .tab.active { background: linear-gradient(135deg, #e8c766, #b8912a); color: #1a1405; border-color: transparent; font-weight: 700; }
+    .chart-wrap { border-radius: 16px; }
+    #rr input, .sizing-grid input, .sizing-grid select { border-radius: 12px; }
+    #rr input:focus, .sizing-grid input:focus, .sizing-grid select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.18); }
+    #rr .step { border-left: 3px solid var(--gold); background: rgba(212,175,55,0.05); border-radius: 0 14px 14px 0; }
+    .clock-time { color: #fff; text-shadow: 0 0 24px rgba(125,211,252,0.35); }
+    .principle-num { color: var(--gold); }
+    .email-addr { border-color: rgba(212,175,55,0.35); background: rgba(212,175,55,0.07); color: var(--gold-soft); }
+    footer { border-top: 1px solid rgba(212,175,55,0.18); }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    ::selection { background: rgba(212,175,55,0.4); }
+    @media (max-width: 680px) {
+      .hero { padding-top: 60px; }
+      section { padding-top: 60px; }
+      .section-title::after { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .bg-video-layer { display: none; }
       .hero-logo-wrap, .ticker-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
@@ -688,13 +771,13 @@
     <div class="ticker-track">
       <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
       <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v3.3</strong></span>
+      <span class="ticker-item">MODE <strong>SIMULATION v4.0</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
       <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
       <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v3.3</strong></span>
+      <span class="ticker-item">MODE <strong>SIMULATION v4.0</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
@@ -735,7 +818,7 @@
         </svg>
       </div>
       <h1>GYRFALCON<br/>ALGO</h1>
-      <p class="subtitle">海东青算法 —— 用冷静的量化框架、极简的风控纪律与清晰的视觉呈现，展示多策略研究体系与工程质感。</p>
+      <p class="subtitle">海东青算法 —— 像海东青一样俯瞰市场：不追逐每一丝波动，只等风起、等高度、等一击必中的那一下。专注纳指100与黄金，纪律先于收益。</p>
       <div class="hero-actions">
         <a href="#performance" class="btn">查看资金曲线</a>
         <a href="#rr" class="btn btn-ghost">盈亏比阶梯</a>
@@ -744,7 +827,7 @@
         <div class="mini-stat"><div class="k">策略模块</div><div class="v">3 组</div></div>
         <div class="mini-stat"><div class="k">模拟延迟</div><div class="v">1.4 ms</div></div>
         <div class="mini-stat"><div class="k">风控阈值</div><div class="v">8.5%</div></div>
-        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v3.3</div></div>
+        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v4.0</div></div>
       </div>
     </section>
 
@@ -997,7 +1080,7 @@
 
     <footer>
       <span>© 2026 GYRFALCON ALGO · 海东青算法</span>
-      <span>Simulation Showcase Only · No Live Trading · v3.3 市场时钟 + 仓位计算器</span>
+      <span>Simulation Showcase Only · No Live Trading · v4.0 冰原金界面重设计</span>
     </footer>
   </main>
 
@@ -1332,6 +1415,17 @@
       const btn = document.getElementById("toTop");
       window.addEventListener("scroll", () => btn.classList.toggle("show", window.scrollY > 600), { passive: true });
       btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+
+    // 滚动浮现
+    (() => {
+      const els = document.querySelectorAll("section .card, .section-head, .mini-stat");
+      els.forEach(el => el.classList.add("reveal"));
+      if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
     })();
 
     const emailText = document.getElementById("devEmail").textContent.trim();
