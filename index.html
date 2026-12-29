@@ -662,7 +662,7 @@
     #toTop { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(10,13,20,0.85); color: var(--text); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
     #toTop.show { opacity: 1; pointer-events: auto; }
 
-    /* ===== v4.0 界面重设计：海东青 · 冰原金 ===== */
+    /* ===== v5.0 界面重设计：海东青 · 冰原金 ===== */
     :root {
       --bg: #05070c;
       --surface: rgba(15, 20, 32, 0.72);
@@ -749,6 +749,30 @@
       .hero-logo-wrap, .ticker-track { animation: none; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
+    /* ===== v5.0 高级感精修 ===== */
+    html { scroll-behavior: smooth; }
+    body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrapper { max-width: 1180px; }
+    .hero { padding-top: 110px; padding-bottom: 30px; }
+    h1 { font-weight: 800; }
+    .subtitle { line-height: 1.9; }
+    .card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 30px rgba(0,0,0,0.35); }
+    .section-desc { line-height: 1.8; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .countdown-num { font-family: ui-monospace, Menlo, monospace; font-size: 2.2rem; font-weight: 700; color: #fff; letter-spacing: 0.05em; text-shadow: 0 0 26px rgba(212,175,55,0.35); }
+    .signal-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+    .signal-row:last-child { border-bottom: none; }
+    .signal-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+    .signal-dot.green { background: #34d399; box-shadow: 0 0 12px #34d399; }
+    .signal-dot.amber { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+    .signal-dot.red { background: #f87171; box-shadow: 0 0 12px #f87171; }
+    .faq-item { border-bottom: 1px solid rgba(212,175,55,0.14); padding: 18px 4px; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 700; color: var(--gold-soft); margin-bottom: 8px; }
+    .faq-a { color: var(--muted); line-height: 1.85; }
+    .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .roadmap .phase { font-size: 0.75rem; letter-spacing: 0.3em; color: var(--accent); }
+    .glow-line { height: 1px; margin: 70px 0 0; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), rgba(125,211,252,0.6), transparent); }
   </style>
 </head>
 <body>
@@ -771,13 +795,13 @@
     <div class="ticker-track">
       <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
       <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v4.0</strong></span>
+      <span class="ticker-item">MODE <strong>SIMULATION v5.0</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
       <span class="ticker-item"><span class="dot"></span> ENGINE <strong class="up">ONLINE</strong></span>
       <span class="ticker-item">SIM LATENCY <strong class="cyan">1.4ms</strong></span>
-      <span class="ticker-item">MODE <strong>SIMULATION v4.0</strong></span>
+      <span class="ticker-item">MODE <strong>SIMULATION v5.0</strong></span>
       <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
       <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
       <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
@@ -827,7 +851,7 @@
         <div class="mini-stat"><div class="k">策略模块</div><div class="v">3 组</div></div>
         <div class="mini-stat"><div class="k">模拟延迟</div><div class="v">1.4 ms</div></div>
         <div class="mini-stat"><div class="k">风控阈值</div><div class="v">8.5%</div></div>
-        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v4.0</div></div>
+        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v5.0</div></div>
       </div>
     </section>
 
@@ -1057,6 +1081,68 @@
       </div>
     </section>
 
+    <div class="glow-line"></div>
+
+    <section id="countdown">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">开盘倒计时</h2>
+          <p class="section-desc">海东青不急。等风起，等开盘，等属于自己的那一下。</p>
+        </div>
+      </div>
+      <div class="countdown-grid">
+        <div class="card">
+          <span class="tag">NASDAQ 100</span>
+          <h3>美股开盘倒计时</h3>
+          <div class="countdown-num" id="cdUS">--:--:--</div>
+          <p id="cdUSNote">按纽约时间 09:30 开盘计算（周末顺延）。</p>
+        </div>
+        <div class="card">
+          <span class="tag">GOLD</span>
+          <h3>黄金活跃时段</h3>
+          <div class="countdown-num" id="cdGold">--:--:--</div>
+          <p id="cdGoldNote">伦敦与纽约时段交叠时波动最活跃。</p>
+        </div>
+        <div class="card">
+          <span class="tag">RISK</span>
+          <h3>今日风控信号灯</h3>
+          <div class="signal-row"><span class="signal-dot green"></span><span>仓位上限：单笔风险 ≤ 1%</span></div>
+          <div class="signal-row"><span class="signal-dot amber"></span><span>连亏熔断：连亏 3 笔停手复盘</span></div>
+          <div class="signal-row"><span class="signal-dot red"></span><span>禁区：数据公布前后不追单</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">进化路线</h2>
+          <p class="section-desc">从展示站到交易终端，海东青一步一步长出翅膀。</p>
+        </div>
+      </div>
+      <div class="roadmap">
+        <div class="card"><div class="phase">PHASE 01 · 已上线</div><h3>策略展示</h3><p>资金曲线、策略矩阵、仓位计算器与市场时钟，v5.0 高级感界面。</p></div>
+        <div class="card"><div class="phase">PHASE 02 · 进行中</div><h3>实时行情接入</h3><p>纳指100与黄金实时报价、时段提醒，让页面从静态展示变成活的看板。</p></div>
+        <div class="card"><div class="phase">PHASE 03 · 规划中</div><h3>信号与复盘</h3><p>策略信号记录、交易日志与复盘统计，用数据代替感觉。</p></div>
+        <div class="card"><div class="phase">PHASE 04 · 远景</div><h3>自动巡检与预警</h3><p>网站与策略状态自动巡检，异常第一时间预警——先活下来，再谈收益。</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">常见问题</h2>
+          <p class="section-desc">关于海东青算法，你可能想问的都在这里。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="faq-item"><div class="faq-q">这是实盘业绩吗？</div><div class="faq-a">不是。本站所有曲线与数值均为前端演示数据，用于展示策略框架与工程质感，不构成投资建议或收益承诺。</div></div>
+        <div class="faq-item"><div class="faq-q">为什么只做纳指100和黄金？</div><div class="faq-a">两个品种做深做透：纳指100吃趋势与波动，黄金吃避险与时段。看不懂的行情不参与，错过不亏钱。</div></div>
+        <div class="faq-item"><div class="faq-q">仓位计算器怎么用？</div><div class="faq-a">填入账户资金、单笔愿意承担的风险比例和止损距离，工具会反推建议手数。合约规格因平台而异，请以你的平台为准。</div></div>
+        <div class="faq-item"><div class="faq-q">可以交流策略思路吗？</div><div class="faq-a">欢迎。页面下方有开发者邮箱，策略、页面建议或项目合作都可以聊。</div></div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="section-head">
         <div>
@@ -1080,7 +1166,7 @@
 
     <footer>
       <span>© 2026 GYRFALCON ALGO · 海东青算法</span>
-      <span>Simulation Showcase Only · No Live Trading · v4.0 冰原金界面重设计</span>
+      <span>Simulation Showcase Only · No Live Trading · v5.0 高级感精修 · 倒计时与进化路线</span>
     </footer>
   </main>
 
@@ -1426,6 +1512,53 @@
         entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
       }, { threshold: 0.12 });
       els.forEach(el => io.observe(el));
+    })();
+
+
+    // 开盘倒计时
+    (() => {
+      const fmt = ms => {
+        if (ms < 0) ms = 0;
+        const t = Math.floor(ms / 1000);
+        const h = String(Math.floor(t / 3600)).padStart(2, "0");
+        const m = String(Math.floor(t % 3600 / 60)).padStart(2, "0");
+        const sec = String(t % 60).padStart(2, "0");
+        return h + ":" + m + ":" + sec;
+      };
+      const nyParts = d => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).formatToParts(d).reduce((a, p) => (a[p.type] = p.value, a), {});
+      const tick = () => {
+        const now = new Date();
+        const p = nyParts(now);
+        const mins = (+p.hour) * 60 + (+p.minute);
+        const open = 9 * 60 + 30, close = 16 * 60;
+        const us = document.getElementById("cdUS"), usNote = document.getElementById("cdUSNote");
+        const gold = document.getElementById("cdGold"), goldNote = document.getElementById("cdGoldNote");
+        if (!us) return;
+        const weekend = p.weekday === "Sat" || p.weekday === "Sun";
+        if (!weekend && mins >= open && mins < close) {
+          us.textContent = "交易中";
+          usNote.textContent = "美股正在交易，距收盘约 " + fmt((close - mins) * 60000 - (+p.second) * 1000) + "。";
+        } else {
+          let wait = (open - mins) * 60000 - (+p.second) * 1000;
+          if (wait < 0) wait += 86400000;
+          if (p.weekday === "Fri" && mins >= close) wait += 2 * 86400000;
+          if (p.weekday === "Sat") wait += 86400000;
+          us.textContent = fmt(wait);
+          usNote.textContent = "按纽约时间 09:30 开盘计算（周末顺延）。";
+        }
+        const bj = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now).reduce((a, x) => (a[x.type] = x.value, a), {});
+        const bjMins = (+bj.hour) * 60 + (+bj.minute);
+        if (bjMins >= 15 * 60 && bjMins < 23 * 60) {
+          gold.textContent = "活跃中";
+          goldNote.textContent = "北京时间 15:00–23:00，伦敦与纽约交叠，黄金波动最活跃。";
+        } else {
+          let wait = (15 * 60 - bjMins) * 60000;
+          if (wait < 0) wait += 86400000;
+          gold.textContent = fmt(wait);
+          goldNote.textContent = "距北京时间 15:00 黄金活跃时段。";
+        }
+      };
+      tick(); setInterval(tick, 1000);
     })();
 
     const emailText = document.getElementById("devEmail").textContent.trim();
