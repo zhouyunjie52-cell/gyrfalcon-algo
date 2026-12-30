@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下载云隙App</title><style>body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#10161f;color:#e8e2d5;text-align:center;padding:18vh 24px}h1{font-size:24px;letter-spacing:4px;color:#f3e5c3}p{color:#a9a294;font-size:14px;margin-top:12px}a{display:inline-block;margin-top:24px;padding:12px 30px;border-radius:24px;background:linear-gradient(135deg,#c99b4a,#e8c584);color:#241a08;text-decoration:none;font-weight:600}</style></head><body><h1>云隙 App v1.5</h1><p id="msg">正在准备下载…</p><a id="btn" href="#" style="display:none">下载云隙App（安卓）</a><p>目前仅支持安卓版，苹果版后续或许会跟进</p><script>
+var xhr=new XMLHttpRequest();xhr.open('GET','videoworks.apk.b64',true);
+xhr.onreadystatechange=function(){if(xhr.readyState===4){
+ if(xhr.status!==200&&xhr.status!==0){document.getElementById('msg').innerHTML='下载准备失败，请检查网络后刷新重试';return;}
+ var bin=atob(xhr.responseText.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ var url=URL.createObjectURL(new Blob([arr],{type:'application/vnd.android.package-archive'}));
+ var b=document.getElementById('btn');b.href=url;b.download='videoworks.apk';b.style.display='inline-block';
+ document.getElementById('msg').innerHTML='准备好了，点击下面按钮下载，下载后打开安装即可';
+ b.click();
+}};
+xhr.send();
+</script></body></html>
