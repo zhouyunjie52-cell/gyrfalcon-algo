@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>云隙作品收录站</title>
-<meta name="description" content="云隙作品收录站：AI 影像作品、生图存档与在线咨询。">
+<meta name="description" content="云隙作品收录站：AI 影像作品与生图存档，原画质收录。">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#10161f;color:#e8e2d5;line-height:1.6}
@@ -28,25 +28,45 @@ main{max-width:860px;margin:0 auto;padding:14px 14px 8px}
 .fhead .tog{font-size:12px;color:#c9a961}
 .fbody{display:none;padding:4px 14px 16px}
 .folder.open .fbody{display:block}
-.grid{display:flex;flex-wrap:wrap;margin:0 -5px}
+.grid{display:flex;flex-wrap:wrap;margin:0 -5px;align-items:flex-start}
 .card{width:50%;padding:5px}
 @media(min-width:640px){.card{width:33.333%}}
-.vbox{position:relative;border-radius:10px;overflow:hidden;background:#0b1017;aspect-ratio:16/10}
+.vbox{position:relative;border-radius:10px;overflow:hidden;background:#0b1017;aspect-ratio:16/10;cursor:pointer}
 .vbox img,.vbox video{width:100%;height:100%;object-fit:cover;display:block}
 .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(16,22,31,.55);border:1px solid rgba(232,197,132,.8);color:#f0d9a8;font-size:17px;line-height:44px;text-align:center}
 .load{position:absolute;left:0;bottom:0;width:100%;padding:5px 0;text-align:center;font-size:12px;color:#f0d9a8;background:rgba(16,22,31,.65);display:none}
 .cap{padding:7px 2px 2px;font-size:14px;color:#ece3cf}
-.cap small{display:block;color:#9aa3ae;font-size:12px}
-.ibox{border-radius:10px;overflow:hidden;background:#0b1017;aspect-ratio:3/4}
+.cap small{display:block;color:#c9a961;font-size:12px}
+.cap .desc{display:block;color:#a9b2bd;font-size:12px;line-height:1.55;margin-top:3px}
+.ibox{border-radius:10px;overflow:hidden;background:#0b1017;aspect-ratio:3/4;cursor:zoom-in;position:relative}
 .ibox.wide{aspect-ratio:16/10}
+.ibox.square{aspect-ratio:1/1}
 .ibox img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s}
+.ibox .zoom{position:absolute;right:6px;bottom:6px;background:rgba(16,22,31,.6);color:#f0d9a8;font-size:11px;padding:2px 8px;border-radius:10px;border:1px solid rgba(232,197,132,.5)}
 .mail{display:flex;align-items:center;justify-content:space-between;background:#10161f;border:1px solid #2a3648;border-radius:10px;padding:11px 13px;margin:9px 0;font-size:13px;word-break:break-all}
 .mail a{color:#e8e2d5;text-decoration:none;flex:1}
 .copy{flex:none;margin-left:10px;padding:6px 14px;border-radius:16px;border:1px solid rgba(232,197,132,.65);background:none;color:#f0d9a8;font-size:12px}
 .about p{font-size:14px;color:#cfc8b8;margin:8px 0}
 .center{text-align:center;padding:10px 0 4px}
 footer{text-align:center;padding:26px 0 34px;color:#8b93a0;font-size:13px;letter-spacing:3px}
-.toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);background:rgba(20,28,40,.94);color:#f0d9a8;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:9;border:1px solid rgba(232,197,132,.5)}
+.toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);background:rgba(20,28,40,.94);color:#f0d9a8;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:30;border:1px solid rgba(232,197,132,.5)}
+#lightbox{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(5,8,12,.97);z-index:20;display:none;flex-direction:column}
+#lightbox.open{display:flex}
+.lb-stage{flex:1;position:relative;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;will-change:transform;-webkit-touch-callout:default;user-select:none}
+.lb-btn{position:absolute;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(232,197,132,.7);background:rgba(16,22,31,.55);color:#f0d9a8;font-size:20px;line-height:42px;text-align:center;cursor:pointer}
+#lbClose{top:14px;right:14px}
+#lbPrev{left:10px;top:50%;margin-top:-22px}
+#lbNext{right:10px;top:50%;margin-top:-22px}
+.lb-count{position:absolute;top:20px;left:16px;z-index:3;color:#d9d2c2;font-size:13px;background:rgba(16,22,31,.55);padding:3px 12px;border-radius:14px}
+.lb-cap{padding:12px 18px 20px;background:rgba(10,15,22,.92);max-height:34vh;overflow-y:auto}
+.lb-cap h3{font-size:16px;color:#f3e5c3;font-weight:600}
+.lb-cap .tag{color:#c9a961;font-size:12px;margin:2px 0 6px}
+.lb-cap p{font-size:13px;color:#c6cdd6;line-height:1.65}
+.lb-actions{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lb-dl{display:inline-block;padding:9px 20px;border-radius:22px;background:linear-gradient(135deg,#c99b4a,#e8c584);color:#241a08;font-size:14px;font-weight:600;text-decoration:none}
+.lb-hint{font-size:12px;color:#8b93a0}
+.lb-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#f0d9a8;font-size:14px;z-index:2}
 </style>
 </head>
 <body>
@@ -55,10 +75,9 @@ footer{text-align:center;padding:26px 0 34px;color:#8b93a0;font-size:13px;letter
 <div class="shade"></div>
 <div class="inner">
 <h1>云隙作品收录站</h1>
-<p>AI 影像作品 · 生图存档 · 在线咨询</p>
+<p>AI 影像作品 · 生图存档</p>
 <div class="btns">
-<a class="btn solid" href="https://muse.ai/s/shi-pin-zuo-pin-zhan-zi-xun-ban-xvf7xzxtgxlljxrt/yzZYuLkqK1wj6Vtx0sZhuZY-vnJJpjKIh0QRiacNx7I">在线咨询</a>
-<a class="btn" id="dlBtn" href="#" style="display:none">下载云隙App</a>
+<a class="btn solid" id="dlBtn" href="#" style="display:none">下载云隙App</a>
 <div class="note">目前仅支持安卓版，苹果版后续或许会跟进</div>
 </div>
 </div>
@@ -66,19 +85,23 @@ footer{text-align:center;padding:26px 0 34px;color:#8b93a0;font-size:13px;letter
 <main>
 <section class="folder open" id="works">
 <div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>作品墙</h2><span class="tog">收起 ▾</span></div>
-<div class="fbody"><div class="grid" id="videoGrid"></div></div>
+<div class="fbody"><div class="grid" id="videoGrid"></div>
+<p class="note" style="margin-top:10px">9 部作品均为原片原画质，点开播放时加载原片，稍等片刻即可。</p></div>
 </section>
 <section class="folder" id="archive">
 <div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>生图存档（精选）</h2><span class="tog">展开 ▸</span></div>
 <div class="fbody"><div class="grid" id="imgGrid"></div>
-<p class="note" style="margin-top:10px">此处为精选图，完整存档与咨询请走上方「在线咨询」入口。</p></div>
+<p class="note" style="margin-top:10px">共 15 张，均为原图。点击任意图片全屏放大查看，双指缩放、左右滑动切换，长按或点「下载原图」保存。</p></div>
 </section>
-<section class="folder" id="characters"> <div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>人物生图存档</h2><span class="tog">展开 ▸</span></div> <div class="fbody"><div class="grid" id="charGrid"></div> <p class="note" style="margin-top:10px">共55张：古风52 · 现代2 · 户外攀登者1，可作人物参考 / 首帧。</p></div> </section>
+<section class="folder" id="characters">
+<div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>人物生图存档</h2><span class="tog">展开 ▸</span></div>
+<div class="fbody"><div class="grid" id="charGrid"></div>
+<p class="note" style="margin-top:10px">共 55 张：古风 52 · 现代 2 · 户外攀登者 1，均为原图，可作人物参考 / 首帧。点击任意图片全屏放大查看，双指缩放、左右滑动切换，长按或点「下载原图」保存。</p></div>
+</section>
 <section class="folder" id="about">
 <div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>关于云隙 · 联系</h2><span class="tog">展开 ▸</span></div>
 <div class="fbody about">
-<p>云隙收录 AI 影像作品与生图存档。想定制某种风格的影像，可通过在线咨询与本站 AI 助手（智能工具）先聊清楚需求，作者之后会亲自跟进确认；也可直接邮件联系。</p>
-<div class="center"><a class="btn solid" href="https://muse.ai/s/shi-pin-zuo-pin-zhan-zi-xun-ban-xvf7xzxtgxlljxrt/yzZYuLkqK1wj6Vtx0sZhuZY-vnJJpjKIh0QRiacNx7I">进入在线咨询</a></div>
+<p>云隙收录 AI 影像作品与生图存档，作品与图片均以原画质呈现。想定制某种风格的影像，或对本站作品有任何想法，欢迎直接邮件联系。</p>
 <div class="mail"><a href="mailto:zhouyunjie52@gmail.com">zhouyunjie52@gmail.com</a><button class="copy" onclick="copyText('zhouyunjie52@gmail.com')">复制</button></div>
 <div class="mail"><a href="mailto:apexcrpitalzy@gmail.com">apexcrpitalzy@gmail.com</a><button class="copy" onclick="copyText('apexcrpitalzy@gmail.com')">复制</button></div>
 <div class="center"><a class="btn" id="dlBtn2" href="#" style="display:none">下载云隙App</a><div class="note">目前仅支持安卓版，苹果版后续或许会跟进</div></div>
@@ -87,146 +110,83 @@ footer{text-align:center;padding:26px 0 34px;color:#8b93a0;font-size:13px;letter
 </main>
 <footer>云隙作品收录站</footer>
 <div class="toast" id="toast"></div>
+<div id="lightbox">
+<div class="lb-stage" id="lbStage">
+<div class="lb-count" id="lbCount"></div>
+<button class="lb-btn" id="lbClose" onclick="closeLightbox()">×</button>
+<button class="lb-btn" id="lbPrev" onclick="lbNav(-1)">‹</button>
+<button class="lb-btn" id="lbNext" onclick="lbNav(1)">›</button>
+<div class="lb-loading" id="lbLoading" style="display:none">原图加载中…</div>
+<img id="lbImg" alt="">
+</div>
+<div class="lb-cap">
+<h3 id="lbTitle"></h3>
+<div class="tag" id="lbTag"></div>
+<p id="lbDesc"></p>
+<div class="lb-actions">
+<a class="lb-dl" id="lbDownload" href="#" download>下载原图</a>
+<span class="lb-hint">双指缩放 · 双击放大 · 左右滑动切换 · 长按图片也可保存</span>
+</div>
+</div>
+</div>
 <script>
-var VIDEOS=[
- {id:'jiangnan',title:'江南烟雨',tag:'叙事短片'},
- {id:'xueshan',title:'穿云雪山湖',tag:'风景航拍'},
- {id:'panbing',title:'红衣攀冰登顶',tag:'户外攀登'},
- {id:'jijia',title:'港口机甲',tag:'奇幻'},
- {id:'taikong',title:'太空漫游',tag:'奇幻'},
- {id:'yunxi',title:'云隙之下',tag:'风景航拍'},
- {id:'zhulin',title:'竹林晨雾',tag:'风景航拍'},
- {id:'xuefeng',title:'雪峰登顶',tag:'风景航拍'},
- {id:'xiagupubu',title:'峡谷瀑布',tag:'风景航拍'}
-];
-var IMAGES=[
- {id:'img-haidongqing',title:'海东青极光云海',tag:'风景 / 峡谷云海',wide:1},
- {id:'img-haibian1',title:'海边悬崖日出',tag:'风景 / 海边'},
- {id:'img-haibian2',title:'海边黄昏',tag:'风景 / 海边',wide:1},
- {id:'img-xueshan',title:'雪山星夜',tag:'风景 / 高山雪山'},
- {id:'img-hupo',title:'雪山湖泊',tag:'风景 / 湖泊'},
- {id:'img-xiagu1',title:'穿云峡谷',tag:'风景 / 峡谷云海',wide:1},
- {id:'img-xiagu2',title:'峡谷云海清晨',tag:'风景 / 峡谷云海'},
- {id:'img-gusi',title:'古寺雪后',tag:'风景 / 古寺',wide:1},
- {id:'img-zhulin1',title:'竹林山道',tag:'风景 / 竹林'},
- {id:'img-zhulin2',title:'竹林小木亭',tag:'风景 / 竹林'},
- {id:'img-zhulin3',title:'竹林清泉',tag:'风景 / 竹林'},
- {id:'img-shamo',title:'沙漠星空',tag:'风景 / 沙漠星空',wide:1},
- {id:'img-pubu',title:'山间瀑布',tag:'风景 / 瀑布',wide:1},
- {id:'img-guzhen',title:'江南古镇雨夜',tag:'风景 / 古镇'},
- {id:'img-caoyuan',title:'高原草原落日',tag:'风景 / 草原',wide:1}
-];
-var CHARACTERS=[
-{id:'char-01',title:'古风人物',tag:'男性'},
-{id:'char-02',title:'古风人物',tag:'男性'},
-{id:'char-03',title:'古风人物',tag:'男性'},
-{id:'char-04',title:'古风人物',tag:'女性'},
-{id:'char-05',title:'古风人物',tag:'女性'},
-{id:'char-06',title:'古风人物',tag:'女性'},
-{id:'char-07',title:'古风人物',tag:'女性'},
-{id:'char-08',title:'古风人物',tag:'女性'},
-{id:'char-10',title:'古风人物',tag:'男性'},
-{id:'char-11',title:'古风人物',tag:'男性'},
-{id:'char-12',title:'古风人物',tag:'男性'},
-{id:'char-13',title:'古风人物',tag:'男性'},
-{id:'char-14',title:'古风人物',tag:'男性'},
-{id:'char-15',title:'古风人物',tag:'男性'},
-{id:'char-16',title:'古风人物',tag:'男性'},
-{id:'char-17',title:'古风人物',tag:'男性'},
-{id:'char-18',title:'古风人物',tag:'女性 · 带豆包水印'},
-{id:'char-19',title:'古风人物',tag:'女性'},
-{id:'char-20',title:'古风人物',tag:'女性'},
-{id:'char-21',title:'古风人物',tag:'女性'},
-{id:'char-22',title:'古风人物',tag:'女性'},
-{id:'char-23',title:'古风人物',tag:'女性'},
-{id:'char-24',title:'古风人物',tag:'女性'},
-{id:'char-25',title:'古风人物',tag:'女性'},
-{id:'char-26',title:'古风人物',tag:'女性'},
-{id:'char-27',title:'古风人物',tag:'女性'},
-{id:'char-28',title:'古风人物',tag:'女性'},
-{id:'char-29',title:'古风人物',tag:'女性'},
-{id:'char-30',title:'古风人物',tag:'女性'},
-{id:'char-31',title:'古风人物',tag:'男性'},
-{id:'char-32',title:'古风人物',tag:'男性'},
-{id:'char-33',title:'古风人物',tag:'男性'},
-{id:'char-34',title:'古风人物',tag:'男性'},
-{id:'char-35',title:'古风人物',tag:'男性'},
-{id:'char-36',title:'古风人物',tag:'男性'},
-{id:'char-37',title:'古风人物',tag:'男性'},
-{id:'char-38',title:'古风人物',tag:'男性'},
-{id:'char-39',title:'古风人物',tag:'男性'},
-{id:'char-40',title:'古风人物',tag:'男性'},
-{id:'char-46',title:'现代人物',tag:'男性'},
-{id:'char-47',title:'现代人物',tag:'女性'},
-{id:'char-48',title:'古风人物',tag:'男性'},
-{id:'char-49',title:'古风人物',tag:'男性'},
-{id:'char-50',title:'古风人物',tag:'男性'},
-{id:'char-51',title:'古风人物',tag:'男性'},
-{id:'char-52',title:'古风人物',tag:'男性'},
-{id:'char-53',title:'古风人物',tag:'男性'},
-{id:'char-54',title:'古风人物',tag:'女性'},
-{id:'char-55',title:'古风人物',tag:'女性'},
-{id:'char-56',title:'古风人物',tag:'女性'},
-{id:'char-57',title:'古风人物',tag:'女性'},
-{id:'char-58',title:'古风人物',tag:'女性'},
-{id:'char-59',title:'古风人物',tag:'女性'},
-{id:'char-60',title:'古风人物',tag:'女性'},
-{id:'char-climber',title:'户外攀登者',tag:'男性'}
-];
+var VIDEOS=[{"id": "jiangnan", "title": "江南烟雨", "tag": "叙事短片", "desc": "江南古镇烟雨，白衣女子执油纸伞、白衣男子持折扇，隔着雨幕与石桥相望。镜头在两人之间慢慢切换，雨丝、河面和湿石板路都泛着柔光。一段安安静静的古风叙事，情绪全在眼神和雨声里，本站放的是原片。原片 1280×720，点开即是原画质播放。", "parts": 2, "mb": 5}, {"id": "xueshan", "title": "穿云雪山湖", "tag": "风景航拍", "desc": "FPV 一头扎进云层，镜头贴着雾气加速下坠，再穿出来时，雪山、湖泊和日出金光一起展开。冷蓝灰的雾过渡到暖金的光，正是这一部的看点。速度感和开阔感在一镜里完成，本站放的是原片。原片 1280×720，点开即是原画质播放。", "parts": 9, "mb": 32}, {"id": "panbing", "title": "红衣攀冰登顶", "tag": "户外攀登", "desc": "一身红衣在蓝冰峭壁上一步步往上，冰镐凿进冰面，脚下是翻涌的云海。最后登顶望向金光里的雪山群，冷蓝的冰和一点红，对比拉满。户外攀登的紧张和登顶的辽阔都在这一部里，本站放的是原片。原片 1280×720，点开即是原画质播放。", "parts": 4, "mb": 13}, {"id": "jijia", "title": "港口机甲", "tag": "奇幻", "desc": "暴雨与雷电中的港口，机甲怪兽立在码头边，海浪拍打着堤岸，胸口的蓝光在雨幕里格外醒目。镜头缓缓逼近，金属甲胄上的雨水和电光细节拉满。八秒，压迫感十足，本站放的是原片。原片 1280×720，点开即是原画质播放。", "parts": 3, "mb": 8}, {"id": "taikong", "title": "太空漫游", "tag": "奇幻", "desc": "宇航员第一人称漂浮在太空里，双手伸向蓝色的地球，银河在身后横贯星空。镜头慢慢漂移，地球的弧光和星尘一点点掠过。安静，又有点孤独，本站放的是原片。原片 1280×720，点开即是原画质播放。", "parts": 2, "mb": 6}, {"id": "yunxi", "title": "云隙之下", "tag": "风景航拍", "desc": "从云海的缝隙里俯冲进峡谷，镜头顺着光束一路下坠，蓝灰色的岩壁与雾一点点被暖金的光点亮。薄雾在谷底流动，速度越快、光越暖。原片 1280×720，点开即是原画质播放。", "parts": 7, "mb": 25}, {"id": "zhulin", "title": "竹林晨雾", "tag": "风景航拍", "desc": "竹林晨雾日出，薄雾在竹梢间流动，朝阳的光一点点透进来，雾气被染成暖金。镜头在竹林间缓缓推进，冷青的竹影和暖光一层层错开。十秒，安安静静的清晨，本站放的是 1080p 原片。原片 1920×1080，点开即是原画质播放。", "parts": 8, "mb": 28}, {"id": "xuefeng", "title": "雪峰登顶", "tag": "风景航拍", "desc": "第一人称沿着雪脊一步步往上攀登，脚下云海翻涌，最后登上雪峰迎着日出。冷蓝的雪面被朝阳一点点点亮，登顶那一刻视野豁然开朗。十秒，本站放的是 1080p 原片。原片 1920×1080，点开即是原画质播放。", "parts": 6, "mb": 18}, {"id": "xiagupubu", "title": "峡谷瀑布", "tag": "风景航拍", "desc": "峡谷瀑布晨光，水流从崖壁间倾泻而下，落进碧绿的深潭，晨光洒在雾气和水花上。镜头沿着峡谷缓缓靠近，冷蓝灰的岩壁被金光一寸寸照透。十秒，清冽又明亮，本站放的是 1080p 原片。原片 1920×1080，点开即是原画质播放。", "parts": 5, "mb": 16}];
+var IMAGES=[{"id": "img-haidongqing", "title": "海东青极光云海", "tag": "风景 / 峡谷云海", "desc": "白色海东青展翅掠过云海，头顶是冷青色的极光，远处雪山被日出金光点亮。冷蓝灰到暖金都在一张图里，适合航拍开场、跟飞海东青，或作穿云俯冲的起始帧。", "w": 2048, "h": 1152, "ext": "webp", "mime": "image/webp"}, {"id": "img-haibian1", "title": "海边悬崖日出", "tag": "风景 / 海边", "desc": "朝阳刚跃出海面，海浪拍在礁石上溅起金色水花，悬崖顶上立着一座古塔，海雾贴着水面。竖屏构图：从浪花缓缓上摇到古塔，或沿着海岸线低空缓推，冷蓝的海一点点被金光点亮。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-haibian2", "title": "海边黄昏 · 帆船灯塔", "tag": "风景 / 海边", "desc": "退潮后的湿沙滩像一面镜子，把橙紫色的晚霞整片倒映下来，海上帆船慢慢走，岬角的灯塔刚亮起。横屏贴着沙面低空缓推向落日，或缓升拉开露出整片镜面海滩，收尾镜头用它最稳。", "w": 2048, "h": 1152, "ext": "webp", "mime": "image/webp"}, {"id": "img-xueshan", "title": "雪山星夜 · 银河营地", "tag": "风景 / 高山雪山", "desc": "银河横过雪山尖，明月挂在左侧，山脚营地的帐篷亮着暖光，倒映在湖里。竖屏从湖面倒影缓缓上摇到银河，或做星空延时的首帧，冷蓝的夜里暖光小小一簇，情绪很稳。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-hupo", "title": "雪山湖泊 · 日照金山倒影", "tag": "风景 / 湖泊", "desc": "日照金山完整倒映在湖里，湖面薄雾、岸边经幡。竖屏慢推或缓升都很稳，冷蓝的湖水和暖金的山顶正好对撞。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-xiagu1", "title": "穿云峡谷 · 云开见光", "tag": "风景 / 峡谷云海", "desc": "冷蓝灰的云层裂开一道缝，阳光成束洒进峡谷，薄雾在林间流动。穿云俯冲的起始帧正合适：先在云上压暗，再顺着光往下扎，冷到暖一次到位。", "w": 2048, "h": 1152, "ext": "webp", "mime": "image/webp"}, {"id": "img-xiagu2", "title": "峡谷云海 · 清晨金光", "tag": "风景 / 峡谷云海", "desc": "清晨的云海填满整条峡谷，青峰一座座露出云面，朝阳把云层边缘染成金色。竖屏构图：沿云海缓推向日出，或从峰顶缓降贴着云面飞，冷蓝灰到暖金一镜走完。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-gusi", "title": "古寺雪后 · 云海金光", "tag": "风景 / 古寺", "desc": "雪后的古寺屋檐覆雪、窗里亮着暖光，雪松和石灯作前景，脚下云海被朝阳照透。横屏从石阶缓推向大殿，或缓升拉开露出整片云海，冷蓝的雪和暖金的灯正好对撞。", "w": 2048, "h": 1152, "ext": "webp", "mime": "image/webp"}, {"id": "img-zhulin1", "title": "竹林山道 · 晨光", "tag": "风景 / 竹林", "desc": "雨后竹林，石阶湿润发亮，晨光成束穿过薄雾落在溪流上。沿石阶缓推的镜头，仙侠、古装出场都能用。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-zhulin2", "title": "竹林山道 · 小木亭晨光", "tag": "风景 / 竹林", "desc": "和竹林山道同一条路，石阶尽头多了一座小木亭，晨光正好落在亭檐上。竖屏沿石阶缓推、最后停在木亭，仙侠人物在亭中出场或歇脚都很顺。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-zhulin3", "title": "竹林清泉 · 晨光", "tag": "风景 / 竹林", "desc": "镜头压低到水面：清泉汇成浅潭，潭底石头看得清清楚楚，金光在水面碎成一片。竖屏贴水面缓推，或从潭面慢慢抬向光束，竹林系列的近景就靠它。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-shamo", "title": "沙漠星空 · 银河帐篷", "tag": "风景 / 沙漠星空", "desc": "银河从沙丘后升起，冷蓝的夜里只有一顶帐篷亮着暖光。延时、缓推都好看，暖光小、冷景大，情绪一下就有了。", "w": 2048, "h": 1152, "ext": "webp", "mime": "image/webp"}, {"id": "img-pubu", "title": "山间瀑布 · 金光水雾", "tag": "风景 / 瀑布", "desc": "瀑布从冷蓝灰的岩壁跌进碧绿深潭，潭面浮着薄薄一层水雾，恰好被金光照透。横屏从潭面缓推向瀑布，或贴水面低飞掠过金光，冷到暖的过渡全在水雾里。", "w": 2048, "h": 1152, "ext": "webp", "mime": "image/webp"}, {"id": "img-guzhen", "title": "江南古镇雨夜", "tag": "风景 / 古镇", "desc": "雨夜的江南古镇：湿石板路把灯笼的暖光一路倒映到桥边，河上停着亮灯的乌篷船，垂柳沾着雨。冷蓝灰的夜、暖金的灯，竖屏沿河道缓推，就是古装叙事短片的现成开场。", "w": 1152, "h": 2048, "ext": "webp", "mime": "image/webp"}, {"id": "img-caoyuan", "title": "高原草原落日", "tag": "风景 / 草原", "desc": "落日压在丘陵后，蜿蜒的河把金光铺满草原，薄雾贴着地面，远处雪山还留着冷蓝，牛群是小小的剪影。横屏航拍缓推或缓升都稳，辽阔感一下就出来了。", "w": 2048, "h": 1152, "ext": "webp", "mime": "image/webp"}];
+var CHARACTERS=[{"id": "char-01", "title": "青年书生 · 庭院晨光", "tag": "古风 · 男性", "desc": "青年书生正面半身：素色麻布交领长衫、发髻木簪，站在青砖庭院的晨光里，神情温和干净。定年轻男主的脸、服装和站位就用这张，横屏叙事短片的首帧也正合适。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-02", "title": "中年须髯 · 庭院逆光", "tag": "古风 · 男性", "desc": "中年须髯男子正面半身：同样的素色麻布长衫，脸上多了岁月和风霜，逆光勾出发丝。适合演历经变故后的男主、长辈或隐士，和青年书生那张正好是一前一后两个阶段。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-03", "title": "黑甲将军 · 草原军营", "tag": "古风 · 男性", "desc": "黑甲将军全身像：红缨盔、兽首肩甲、深红披风，手按长刀，身后是草原军营和马群，黄昏的光打在甲胄上。武将出场、战前定妆都用这张定。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-04", "title": "白衣女子 · 竹林落雪", "tag": "古风 · 女性", "desc": "白衣女子半身：素白汉服、玉簪白发带，站在落雪的竹林里，雪花落在发间。清冷干净，适合定女主的脸和服装，冬日竹林段落的首帧就用它。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-05", "title": "白衣女子 · 扶竹而立", "tag": "古风 · 女性", "desc": "同一身白衣，换到无雪的青翠竹林：一手扶竹、望向远处，像在等人或听风。春夏竹林段落、人物出场或回眸镜头，用这张定站位和手势。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-06", "title": "白衣女子 · 雪湖石栏", "tag": "古风 · 女性", "desc": "白衣女子正面半身，发髻高挽插玉簪，身后是结冰的湖和覆雪的树，站在石栏前。神情平静偏清冷，适合定正脸、或作冬日湖边段落的首帧。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-07", "title": "白衣女子 · 雨廊檐下", "tag": "古风 · 女性", "desc": "白衣女子坐在雨廊檐下，檐水成线，身后是湿漉漉的庭院和垂柳，神情带一点忧色。雨天、等待、离别这类情绪段落的首帧，用这张最贴。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-08", "title": "白衣华服 · 山间石栏", "tag": "古风 · 女性", "desc": "白衣华服版：云纹刺绣、银冠步摇、腰佩玉环，站在山间石栏前，气场比素衣版足得多。适合演身份尊贵或正式出场的段落，和素衣几张正好分开日常与盛装。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-10", "title": "中年微笑 · 庭院晨光", "tag": "古风 · 男性", "desc": "和青年书生同一个庭院、同一身麻布长衫，人已到中年，留着须髯，笑得温和。适合演多年后归来、或与家人重逢的段落，和青年版、中年沉稳版三张连起来就是一个人的半生。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-11", "title": "中年长须 · 庭院晨光", "tag": "古风 · 男性", "desc": "中年长须男子正面半身：素色麻布长衫、发髻木簪，长须垂到胸口，站在青砖庭院的晨光里。适合演先生、郎中或一家之主这类沉稳长辈，和青年微须那张同庭院同服装，正好对照年龄感。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-12", "title": "青年微须 · 庭院晨光", "tag": "古风 · 男性", "desc": "青年微须男子正面半身：同样的素色麻布长衫和庭院，脸上刚留起一点胡须，比青年书生那张多几分江湖气。适合演初出茅庐、或刚经历变故的年轻男主，横屏首帧正合适。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-13", "title": "青带书生 · 手持卷轴", "tag": "古风 · 男性", "desc": "青带书生正面半身：青色发带束发、长发垂肩，浅色长衫，手里握着一卷书卷，眉眼干净。赶考、赴约、送信这类文戏段落，拿这张定脸、服装和手持道具。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-14", "title": "红袍官员 · 乌纱帽", "tag": "古风 · 男性", "desc": "红袍官员正面半身：展脚乌纱帽、深红官袍、玉带长须，站在庭院里不怒自威。县令、知府这类官身角色的定妆就用这张，和布衣几张摆在一起，身份高低一眼分明。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-15", "title": "背斗笠侠客 · 庭院", "tag": "古风 · 男性", "desc": "背斗笠的侠客正面半身：高束发、额带、褐色粗布长衫，斗笠背在身后，脸上带一点风尘。行走江湖、赶路投宿、出手前的定格，用这张定服装和气质。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-16", "title": "白发老者 · 腰悬葫芦", "tag": "古风 · 男性", "desc": "白发老者正面半身：白发白须、素色麻布长衫，腰间悬着一只酒葫芦，笑得慈和。老神医、隐世高人、说书先生这类角色的定妆用这张，和中年长须、青年几张连起来，庭院里就是祖孙三代。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-17", "title": "墨绿袍贵公子 · 庭院", "tag": "古风 · 男性", "desc": "墨绿袍贵公子正面半身：玉冠束发、墨绿暗纹长袍、腰佩玉环，衣料和配饰都讲究。世家公子、富贵人家少爷的定妆用这张，和布衣书生几张正好分开贫富两种出身。", "w": 1344, "h": 756, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-18", "title": "红衣白毛领 · 雪湖", "tag": "古风 · 女性 · 带豆包水印", "desc": "红衣白毛领女子半身：高髻金簪、额贴红梅花钿，红衣配一圈白毛领，身后是落雪的冰湖，贵气又明艳。原图右下角带「豆包AI生成」水印，原样收录；作人物参考定脸和服装没问题，作首帧前记得先裁掉或修掉右下角。", "w": 1536, "h": 2048, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-19", "title": "粉衣女子 · 雪中捧手炉", "tag": "古风 · 女性", "desc": "粉衣女子正面半身：发髻簪一朵白花，淡粉长衫，双手捧着冒热气的铜手炉，身后是雪中的冰湖和亭台。温婉安静，适合演闺秀、少夫人，或冬日等人的段落，竖屏首帧正合适。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-20", "title": "黑衣女侠 · 雪湖毛领", "tag": "古风 · 女性", "desc": "黑衣女侠正面半身：高马尾银冠、黑衣毛领、皮护腕，身后是落雪的冰湖，英气十足。女侠出场、江湖段落的定妆用这张，和粉衣、红衣两张摆在一起，文武贵三种女主一眼分开。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-21", "title": "红斗篷金凤钗 · 雪湖", "tag": "古风 · 女性", "desc": "红斗篷女子正面半身：高髻上停着一支金凤钗，红宝石耳坠垂着，红色斗篷落了雪，身后是冰湖和覆雪亭台。气场最足的一张，适合演王妃、主母这类身份压人的角色，或冬日盛装出场的首帧。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-22", "title": "鹅黄双髻 · 雪湖", "tag": "古风 · 女性", "desc": "鹅黄双髻女子正面半身：双髻系着长长的鹅黄发带，衣裳也是鹅黄的，站在雪湖边，整个人又嫩又亮。适合演小师妹、丫鬟或少年时期的女主，和成熟几张正好分开年龄段。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-23", "title": "粉衣簪花 · 雪湖", "tag": "古风 · 女性", "desc": "粉衣簪花女子正面半身：鬓边簪一朵粉花，淡粉长衫上绣着梅枝，站在雪湖边微微笑着。和捧手炉那张粉衣是同一路温婉，这张更明亮些，适合演闺秀日常或初见的段落。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-24", "title": "黑衣红边女侠 · 雪湖", "tag": "古风 · 女性", "desc": "黑衣红边女侠正面半身：高马尾银冠，黑衣交领滚着暗红边，腰束宽带、腕戴护腕，站在雪湖边不笑。比毛领那张更利落，适合演刺客、护卫或出手前的定格，江湖气拉满。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-25", "title": "紫衣黑毛领 · 雪湖", "tag": "古风 · 女性", "desc": "紫衣黑毛领女子正面半身：高髻横簪，深紫衣裳围一圈黑毛领，红唇衬得人冷艳，身后是雪湖亭台。适合演贵妇、反派夫人或气场压人的长辈，和红斗篷那张一红一紫，正好对戏。", "w": 864, "h": 1152, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-26", "title": "淡紫蝴蝶钗 · 雪梅持香囊", "tag": "古风 · 女性", "desc": "淡紫蝴蝶钗女子半身：银蝴蝶钗垂着珠串，额链轻搭，淡紫薄纱裙绣着梅花，手里提一只小香囊，身后雪梅开得正好。仙气最重的一张，适合演仙门弟子或梦境段落，方图裁竖屏也方便。", "w": 1024, "h": 1024, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-27", "title": "淡紫蝴蝶钗 · 雪景持帕", "tag": "古风 · 女性", "desc": "和持香囊那张是同一身淡紫薄纱、同一支蝴蝶钗，这张换成齐胸裙、手持绣帕，站在雪庭里神情更静。两张连用就是同一人物的两个镜头，定妆一致性不用愁。", "w": 1024, "h": 1024, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-28", "title": "青绿荷塘 · 执团扇", "tag": "古风 · 女性", "desc": "青绿荷塘女子半身：珍珠发饰垂着珠串，青绿裙配白纱，手里一柄荷花团扇，身后是晨光里的荷塘。存档里少有的夏日图，适合演江南闺秀、夏日纳凉或初遇段落，和雪景几张正好换季。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-29", "title": "白衣油纸伞 · 江南雨桥", "tag": "古风 · 女性", "desc": "白衣执伞女子半身：油纸伞下白衣立领、灰蓝腰封，身后是烟雨里的石拱桥和河道，清清冷冷。江南雨天、桥头相遇或送别段落的首帧用这张，氛围直接拉满。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-30", "title": "淡紫书房 · 抱书卷", "tag": "古风 · 女性", "desc": "淡紫书房女子半身：蓝花簪垂着珠串，淡紫长衫，怀里抱一卷线装书，身后是书架和格窗透进来的光。适合演才女、女先生或书香门第的小姐，室内文戏的定妆就用它。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-31", "title": "白衣执折扇 · 梨花", "tag": "古风 · 男性", "desc": "白衣执扇男子正面半身：银冠束发，月白圆领袍暗纹浮动，手里一柄水墨折扇，身后梨花开成一片白。清贵疏离，适合演世家公子、谋士或初见即惊艳的男主出场，竖屏首帧正合适。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-32", "title": "银甲红披将军 · 城楼", "tag": "古风 · 男性", "desc": "银甲将军正面半身：龙纹银甲、兽首肩甲，深红披风压肩，手按剑柄，身后城楼军旗猎猎。比黑甲那张更华贵，适合演少年将军、凯旋或战前誓师的定妆，气势直接拉满。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-33", "title": "青衣执酒壶 · 柳湖", "tag": "古风 · 男性", "desc": "青衣执壶男子正面半身：青色发带、长发垂肩，手里拎着青瓷酒壶，身后柳丝垂到湖面，笑得松弛。适合演洒脱的江湖客、陪酒谈心的朋友，或春日湖边对饮的段落。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-34", "title": "飞鱼服锦衣卫 · 雪宫墙", "tag": "古风 · 男性", "desc": "飞鱼服锦衣卫正面半身：深蓝袍上金线绣出飞鱼，乌纱帽落了雪，腰佩绣春刀，身后是雪里的红宫墙。冷峻压迫感十足，适合演锦衣卫、厂卫或权谋段落的定妆。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-35", "title": "青衫竹林 · 抱书卷", "tag": "古风 · 男性", "desc": "青衫书生正面半身：浅青长衫、发带垂肩，怀里抱一卷书，身后竹林透着光，笑得温润。和淡紫书房抱书卷那张正好一男一女，书香门第的对手戏定妆成套了。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-36", "title": "红袍簪花状元 · 桃花", "tag": "古风 · 男性", "desc": "红袍状元正面半身：黑幞头上簪一朵红花，大红袍束革带，身后桃花映着湖水，春风得意。金榜题名、打马游街这类高光段落的定妆用这张，和青衫书生那张连起来就是寒窗到及第。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-37", "title": "灰衣抱琴 · 月夜", "tag": "古风 · 男性", "desc": "灰衣抱琴男子正面半身：木簪束发，灰衣素净，怀里抱着古琴，身后圆月、灯笼和竹影，冷蓝的夜色。适合演琴师、隐士或月下独酌的段落，情绪最静的一张。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-38", "title": "黑衣执剑侠客 · 雨巷", "tag": "古风 · 男性", "desc": "黑衣执剑侠客正面半身：高马尾、黑衣劲装、暗红腰封，长剑立在身侧，雨巷的石板泛着水光，目光锐利。和黑衣红边女侠那张是一对，江湖对决或并肩作战的定妆成套。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-39", "title": "白斗篷背药箱 · 雪梅", "tag": "古风 · 男性", "desc": "白斗篷郎中正面半身：玉簪束发，灰衣外披白斗篷，背上是木药箱，身后雪梅和老屋，笑得温和。适合演行医救人、雪夜出诊的段落，和采药提篮那张是同一人的两个镜头。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-40", "title": "白斗篷采药 · 提篮杏花", "tag": "古风 · 男性", "desc": "白斗篷采药男子正面半身：同一身灰衣白斗篷，手提药篮、握一束刚采的草药，身后杏花开得正好。春日采药、山间初遇的段落用这张，和雪梅背药箱那张连用，冬春两季都有了。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-46", "title": "西装总裁 · 落地窗", "tag": "现代 · 男性", "desc": "西装总裁正面半身：深灰三件套、领带腕表一丝不苟，坐在落地窗前，身后整座城市在冷灰色里铺开。现代都市剧男主的定妆就用这张，谈判、摊牌、独处沉思的段落都压得住，竖屏首帧正合适。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-47", "title": "风衣女子 · 街头黄昏", "tag": "现代 · 女性", "desc": "风衣女子正面半身：卡其风衣、白高领、一条细项链，长发垂到腰间，身后是黄昏刚亮起的路灯和虚化的街道。现代都市剧女主的定妆用这张，街头相遇、等人的段落，冷灰的街道里人是暖的。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-48", "title": "红黑劲装剑客 · 城楼", "tag": "古风 · 男性", "desc": "红黑劲装剑客正面半身：高马尾红发带，红衣黑甲交叠，腰封护腕齐全，手按剑柄站在城楼上，身后整座古城在晨雾里。少年侠客登高望远、出城赴约这类段落的定妆用这张，红与黑对撞，竖屏首帧气势很足。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-49", "title": "紫袍龙纹官员 · 乌纱帽", "tag": "古风 · 男性", "desc": "紫袍官员正面半身：展脚乌纱帽，深紫袍上金线绣出整条龙，玉带束腰，站在红柱宫殿前不怒自威。品级比红袍官员那张更高，适合演权臣、王爷或朝堂对峙的段落，两张摆在一起官阶一眼分明。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-50", "title": "灰衣抱琴 · 竹林", "tag": "古风 · 男性", "desc": "灰衣抱琴男子正面半身：木簪束发，灰衣素净，怀里抱着沾了雨水的古琴，身后是雾气未散的竹林。和月夜抱琴那张是同一路人，这张年纪稍长、光线更亮，适合演隐居琴师白日抚琴或竹林相遇的段落。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-51", "title": "墨绿道袍 · 执拂尘临云海", "tag": "古风 · 男性", "desc": "墨绿道袍道长正面半身：青玉簪束发，墨绿交领道袍外披黑氅，手里一柄拂尘，身后云海翻涌、山门在雾里。掌门、师尊这类分量重的长辈定妆就用这张，站在云海前不动，气场自己就出来了。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-52", "title": "黑衣夜行刺客 · 月夜屋檐", "tag": "古风 · 男性", "desc": "黑衣刺客正面半身：一身夜行黑衣，腰间左右各悬一把短刀，身后是月夜下的层层屋檐，整张图冷蓝到底。夜探、暗杀、屋顶对峙这类段落的定妆用这张，人物几乎融进夜色，只剩一张脸和刀柄的冷光。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-53", "title": "青衣渔翁 · 芦苇江边", "tag": "古风 · 男性", "desc": "青衣渔翁正面半身：青灰粗布长衫洗得发白，斗笠背在身后，腰上挂一只酒葫芦，芦苇和江面在身后虚成一片暖光。隐士、摆渡人、江湖前辈这类看淡了的角色用这张，和墨绿道袍那张正好一威一淡。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-54", "title": "绿衣持卷 · 书房花窗", "tag": "古风 · 女性", "desc": "绿衣女子正面半身：浅绿长衫配米白内搭，玉簪翡翠坠，手里握着一卷画轴，身后是书房的花窗和书案。才女、闺秀这类文戏角色的定妆用这张，展开画卷或窗前读书的段落，首帧直接拿它。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-55", "title": "红毛领斗篷 · 雪梅近景", "tag": "古风 · 女性", "desc": "红毛领斗篷近景：镜头贴得很近，红斗篷的毛领上沾着雪，发间一支白玉簪，身后红梅和雪虚成一片，鼻尖冻得微红。冬日特写、雪中回眸这类情绪镜头用这张，和红衣毛领那张一近一远，正好成套。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-56", "title": "浅蓝执伞 · 江南石桥", "tag": "古风 · 女性", "desc": "浅蓝执伞女子正面半身：浅蓝立领长衫素净雅致，手执一柄油纸伞，身后是烟雨里的石拱桥和河面。江南水乡、桥头相遇、雨中送别这类段落用这张，整张图冷青到底，人物是唯一的暖。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-57", "title": "青衣背药篓 · 山村采药", "tag": "古风 · 女性", "desc": "青衣采药女正面半身：蓝头巾木簪，浅青粗布衣，背上药篓里草药冒出头，身后是山村茅屋和青山，脸上一点雀斑很真实。山间采药、救人、初遇这类段落用这张，和白斗篷郎中那两张正好凑成医者一对。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-58", "title": "白衣执剑 · 竹林女侠", "tag": "古风 · 女性", "desc": "白衣女侠正面半身：高马尾银冠，白衣劲装束宽黑腰封，长剑横在身前，身后竹林雾气弥漫。竹林对决、剑客出场这类段落的定妆用这张，和黑衣夜行刺客、黑衣执剑侠客摆在一起，江湖几张脸就齐了。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-59", "title": "紫衣抱琵琶 · 灯火酒楼", "tag": "古风 · 女性", "desc": "紫衣琵琶女正面半身：紫底金绣的华服，高髻金步摇垂着珠串，怀里抱着琵琶，身后酒楼灯火虚成一片暖金。酒楼献艺、夜宴相逢这类段落用这张，暖光全落在人和琴上，首帧一开就是热闹。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-60", "title": "素衣提篮 · 溪边石桥", "tag": "古风 · 女性", "desc": "素衣村姑正面半身：米白麻布衣，双丫髻上簪一朵小野花，双手提着空竹篮，身后溪水和石拱桥在晨光里。乡野少女、溪边相遇这类段落用这张，和青衣采药女一山一水，民间女子的两张脸都有了。", "w": 1088, "h": 1456, "ext": "jpg", "mime": "image/jpeg"}, {"id": "char-climber", "title": "红衣攀冰登顶", "tag": "户外攀登者 · 男性", "desc": "红衣在冷蓝冰壁上格外醒目。人物小、景大、颜色对撞——拍攀登、雪山人物时，服装配色和人物占比照这个来。", "w": 1280, "h": 720, "ext": "jpg", "mime": "image/jpeg"}];
+var blobCache={};
 function b64ToBlob(b64,type){
- var bin=atob(b64),len=bin.length,arr=new Uint8Array(len);
- for(var i=0;i<len;i++){arr[i]=bin.charCodeAt(i);}
- return new Blob([arr],{type:type});
+ var parts=[],CH=4194304;
+ for(var i=0;i<b64.length;i+=CH){
+  var bin=atob(b64.substring(i,i+CH)),len=bin.length,arr=new Uint8Array(len);
+  for(var j=0;j<len;j++){arr[j]=bin.charCodeAt(j);}
+  parts.push(arr);
+ }
+ return new Blob(parts,{type:type});
 }
-function loadMedia(name,type,cb){
+function fetchText(url,cb){
  var xhr=new XMLHttpRequest();
- xhr.open('GET','media/'+name+'.b64',true);
+ xhr.open('GET',url,true);
  xhr.onreadystatechange=function(){
-  if(xhr.readyState===4){
-   if(xhr.status===200||xhr.status===0){cb(URL.createObjectURL(b64ToBlob(xhr.responseText.replace(/\s/g,''),type)));}
-   else{cb(null);}
-  }
+  if(xhr.readyState===4){cb((xhr.status===200||xhr.status===0)?xhr.responseText:null);}
  };
  xhr.send();
+}
+function loadMedia(name,type,cb){
+ if(blobCache[name]){cb(blobCache[name]);return;}
+ fetchText('media/'+name+'.b64',function(text){
+  if(text===null){cb(null);return;}
+  var url=URL.createObjectURL(b64ToBlob(text.replace(/\s/g,''),type));
+  blobCache[name]=url;cb(url);
+ });
 }
 function toggleFolder(head){
  var sec=head.parentNode,open=sec.className.indexOf('open')>-1;
  sec.className=open?'folder':'folder open';
  head.getElementsByClassName('tog')[0].innerHTML=open?'展开 ▸':'收起 ▾';
- if(!open&&sec.id==='archive'){loadArchive();}
- if(!open&&sec.id==='characters'){loadCharacters();}
 }
-var archiveLoaded=false;
-function loadArchive(){
- if(archiveLoaded)return;archiveLoaded=true;
- var imgs=document.getElementsByClassName('lazyimg');
- for(var i=0;i<imgs.length;i++){(function(img){
-  loadMedia(img.getAttribute('data-src'),'image/jpeg',function(url){
-   if(url){img.src=url;img.style.opacity=1;}
-  });
- })(imgs[i]);}
-}
-var charLoaded=false;
-function loadCharacters(){
- if(charLoaded)return;charLoaded=true;
- var imgs=document.getElementsByClassName('charimg');
- for(var i=0;i<imgs.length;i++){(function(img){
-  loadMedia(img.getAttribute('data-src'),'image/jpeg',function(url){if(url){img.src=url;img.style.opacity=1;}});
- })(imgs[i]);}
-}
-function playVideo(el,id){
+function playVideo(el,id,parts,mb){
  var box=el.parentNode;
  var load=box.getElementsByClassName('load')[0];
- load.style.display='block';load.innerHTML='加载中…';
- loadMedia(id+'.mp4','video/mp4',function(url){
-  if(!url){load.innerHTML='加载失败，请检查网络后重试';return;}
-  var v=document.createElement('video');
-  v.src=url;v.controls=true;v.autoplay=true;
-  v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
-  v.setAttribute('x5-video-player-type','h5');
-  box.innerHTML='';box.appendChild(v);
-  var p=v.play();if(p&&p.catch){p.catch(function(){});}
- });
+ load.style.display='block';
+ load.innerHTML='原片加载中… 0/'+parts+' 份（约 '+mb+' MB）';
+ var texts=new Array(parts),done=0,failed=false;
+ for(var i=1;i<=parts;i++){(function(idx){
+  fetchText('media/'+id+'.mp4.b64.'+idx,function(text){
+   if(failed)return;
+   if(text===null){failed=true;load.innerHTML='加载失败，请检查网络后重试';return;}
+   texts[idx-1]=text.replace(/\s/g,'');done++;
+   load.innerHTML='原片加载中… '+done+'/'+parts+' 份（约 '+mb+' MB）';
+   if(done===parts){
+    var url=URL.createObjectURL(b64ToBlob(texts.join(''),'video/mp4'));
+    var v=document.createElement('video');
+    v.src=url;v.controls=true;v.autoplay=true;
+    v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+    v.setAttribute('x5-video-player-type','h5');
+    box.innerHTML='';box.appendChild(v);
+    var p=v.play();if(p&&p.catch){p.catch(function(){});}
+   }
+  });
+ })(i);}
 }
 function copyText(t){
  var ta=document.createElement('textarea');
@@ -240,31 +200,165 @@ function toast(msg){
  el.innerHTML=msg;el.style.display='block';
  setTimeout(function(){el.style.display='none';},1800);
 }
+/* ---------- lightbox ---------- */
+var lbList=null,lbIdx=0,lbScale=1,lbTx=0,lbTy=0;
+var lbPointers={},lbPinch=null,lbPan=null,lbSwipe=null,lbLastTap=0;
+function lbApply(){
+ var img=document.getElementById('lbImg');
+ img.style.transform='translate('+lbTx+'px,'+lbTy+'px) scale('+lbScale+')';
+}
+function lbReset(){lbScale=1;lbTx=0;lbTy=0;lbApply();}
+function openLightbox(list,idx){
+ lbList=list;lbIdx=idx;
+ document.getElementById('lightbox').className='open';
+ document.body.style.overflow='hidden';
+ lbShow();
+}
+function closeLightbox(){
+ document.getElementById('lightbox').className='';
+ document.body.style.overflow='';
+}
+function lbNav(d){
+ if(!lbList)return;
+ lbIdx=(lbIdx+d+lbList.length)%lbList.length;
+ lbShow();
+}
+function lbShow(){
+ var it=lbList[lbIdx];
+ lbReset();
+ document.getElementById('lbTitle').innerHTML=it.title;
+ document.getElementById('lbTag').innerHTML=it.tag+' · 原图 '+it.w+'×'+it.h;
+ document.getElementById('lbDesc').innerHTML=it.desc;
+ document.getElementById('lbCount').innerHTML=(lbIdx+1)+' / '+lbList.length;
+ var img=document.getElementById('lbImg'),loading=document.getElementById('lbLoading');
+ var dl=document.getElementById('lbDownload');
+ img.alt=it.title;
+ loading.style.display='block';
+ dl.removeAttribute('href');
+ loadMedia(it.id+'.jpg',it.mime,function(url){
+  if(lbList[lbIdx]!==it)return;
+  loading.style.display='none';
+  if(url){
+   img.src=url;
+   dl.href=url;
+   dl.setAttribute('download',it.title.replace(/[\\\/:*?"<>|·\s]+/g,'')+'.'+it.ext);
+  }else{loading.style.display='block';loading.innerHTML='原图加载失败，请检查网络后重试';}
+ });
+}
+(function lbGestures(){
+ var stage=document.getElementById('lbStage');
+ function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
+ stage.addEventListener('pointerdown',function(e){
+  if(e.target.className==='lb-btn')return;
+  lbPointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(lbPointers);
+  if(ids.length===2){
+   lbPinch={d:dist(lbPointers[ids[0]],lbPointers[ids[1]]),s:lbScale};
+   lbPan=null;lbSwipe=null;
+  }else if(ids.length===1){
+   lbPan={x:e.clientX,y:e.clientY,tx:lbTx,ty:lbTy,moved:false};
+   lbSwipe={x:e.clientX,y:e.clientY};
+  }
+ });
+ stage.addEventListener('pointermove',function(e){
+  if(!lbPointers[e.pointerId])return;
+  lbPointers[e.pointerId]={x:e.clientX,y:e.clientY};
+  var ids=Object.keys(lbPointers);
+  if(ids.length===2&&lbPinch){
+   var d=dist(lbPointers[ids[0]],lbPointers[ids[1]]);
+   lbScale=Math.max(1,Math.min(5,lbPinch.s*d/lbPinch.d));
+   if(lbScale===1){lbTx=0;lbTy=0;}
+   lbApply();
+  }else if(ids.length===1&&lbPan&&lbScale>1){
+   var dx=e.clientX-lbPan.x,dy=e.clientY-lbPan.y;
+   if(Math.abs(dx)+Math.abs(dy)>4)lbPan.moved=true;
+   lbTx=lbPan.tx+dx;lbTy=lbPan.ty+dy;lbApply();
+  }
+ });
+ function endPointer(e){
+  var wasPinch=!!lbPinch;
+  delete lbPointers[e.pointerId];
+  if(Object.keys(lbPointers).length<2)lbPinch=null;
+  if(wasPinch){lbPan=null;lbSwipe=null;return;}
+  if(lbSwipe&&lbScale===1){
+   var dx=e.clientX-lbSwipe.x,dy=e.clientY-lbSwipe.y;
+   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){
+    lbNav(dx<0?1:-1);lbSwipe=null;lbPan=null;return;
+   }
+  }
+  if(lbPan&&!lbPan.moved){
+   var now=new Date().getTime();
+   if(now-lbLastTap<320){
+    if(lbScale>1){lbReset();}
+    else{lbScale=2.5;lbApply();}
+    lbLastTap=0;
+   }else{lbLastTap=now;}
+  }
+  lbPan=null;lbSwipe=null;
+ }
+ stage.addEventListener('pointerup',endPointer);
+ stage.addEventListener('pointercancel',endPointer);
+ stage.addEventListener('wheel',function(e){
+  e.preventDefault();
+  lbScale=Math.max(1,Math.min(5,lbScale*(e.deltaY<0?1.15:0.87)));
+  if(lbScale===1){lbTx=0;lbTy=0;}
+  lbApply();
+ },{passive:false});
+ document.addEventListener('keydown',function(e){
+  if(document.getElementById('lightbox').className!=='open')return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowLeft')lbNav(-1);
+  if(e.key==='ArrowRight')lbNav(1);
+ });
+})();
+/* ---------- init ---------- */
 (function init(){
  var vg=document.getElementById('videoGrid'),html='',i;
  for(i=0;i<VIDEOS.length;i++){
-  html+='<div class="card"><div class="vbox"><img class="poster" data-src="poster-'+VIDEOS[i].id+'.jpg" alt="'+VIDEOS[i].title+'">'
-   +'<div class="play" onclick="playVideo(this,\''+VIDEOS[i].id+'\')">▶</div><div class="load"></div></div>'
-   +'<div class="cap">'+VIDEOS[i].title+'<small>'+VIDEOS[i].tag+'</small></div></div>';
+  html+='<div class="card"><div class="vbox" onclick="playVideo(this,\''+VIDEOS[i].id+'\','+VIDEOS[i].parts+','+VIDEOS[i].mb+')">'
+   +'<img class="poster" data-src="poster-'+VIDEOS[i].id+'.jpg" alt="'+VIDEOS[i].title+'">'
+   +'<div class="play">▶</div><div class="load"></div></div>'
+   +'<div class="cap">'+VIDEOS[i].title+'<small>'+VIDEOS[i].tag+'</small>'
+   +'<span class="desc">'+VIDEOS[i].desc+'</span></div></div>';
  }
  vg.innerHTML=html;
  var posters=document.getElementsByClassName('poster');
  for(i=0;i<posters.length;i++){(function(img){
   loadMedia(img.getAttribute('data-src'),'image/jpeg',function(url){if(url)img.src=url;});
  })(posters[i]);}
- var ig=document.getElementById('imgGrid');html='';
- for(i=0;i<IMAGES.length;i++){
-  html+='<div class="card"><div class="ibox'+(IMAGES[i].wide?' wide':'')+'"><img class="lazyimg" data-src="'+IMAGES[i].id+'.jpg" alt="'+IMAGES[i].title+'"></div>'
-   +'<div class="cap">'+IMAGES[i].title+'<small>'+IMAGES[i].tag+'</small></div></div>';
+ function imgCards(list,listName){
+  var h='';
+  for(var i=0;i<list.length;i++){
+   var it=list[i],cls=it.w>it.h?' wide':(it.w===it.h?' square':'');
+   h+='<div class="card"><div class="ibox'+cls+'" onclick="openLightbox('+listName+','+i+')">'
+    +'<img class="lazyimg" data-src="'+it.id+'.jpg" data-mime="'+it.mime+'" alt="'+it.title+'">'
+    +'<span class="zoom">点击放大</span></div>'
+    +'<div class="cap">'+it.title+'<small>'+it.tag+'</small>'
+    +'<span class="desc">'+it.desc+'</span></div></div>';
+  }
+  return h;
  }
- ig.innerHTML=html;
- var cg=document.getElementById('charGrid');html='';
- for(i=0;i<CHARACTERS.length;i++){
-  html+='<div class="card"><div class="ibox"><img class="charimg" data-src="'+CHARACTERS[i].id+'.jpg" alt="'+CHARACTERS[i].title+'"></div>'
-   +'<div class="cap">'+CHARACTERS[i].title+'<small>'+CHARACTERS[i].tag+'</small></div></div>';
+ document.getElementById('imgGrid').innerHTML=imgCards(IMAGES,'IMAGES');
+ document.getElementById('charGrid').innerHTML=imgCards(CHARACTERS,'CHARACTERS');
+ var lazy=document.getElementsByClassName('lazyimg');
+ function loadLazy(img){
+  if(img.getAttribute('data-loaded'))return;
+  img.setAttribute('data-loaded','1');
+  loadMedia(img.getAttribute('data-src'),img.getAttribute('data-mime'),function(url){
+   if(url){img.src=url;img.style.opacity=1;}
+  });
  }
- cg.innerHTML=html;
- loadMedia('hero.jpg','image/jpeg',function(url){
+ if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+   for(var i=0;i<entries.length;i++){
+    if(entries[i].isIntersecting){loadLazy(entries[i].target);io.unobserve(entries[i].target);}
+   }
+  },{rootMargin:'600px'});
+  for(i=0;i<lazy.length;i++)io.observe(lazy[i]);
+ }else{
+  for(i=0;i<lazy.length;i++)loadLazy(lazy[i]);
+ }
+ loadMedia('hero.jpg','image/webp',function(url){
   if(url){var h=document.getElementById('heroImg');h.src=url;h.style.opacity=1;}
  });
  var xhr=new XMLHttpRequest();
