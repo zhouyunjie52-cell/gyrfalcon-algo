@@ -73,6 +73,7 @@ footer{text-align:center;padding:26px 0 34px;color:#8b93a0;font-size:13px;letter
 <div class="fbody"><div class="grid" id="imgGrid"></div>
 <p class="note" style="margin-top:10px">此处为精选图，完整存档与咨询请走上方「在线咨询」入口。</p></div>
 </section>
+<section class="folder" id="characters"> <div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>人物生图存档</h2><span class="tog">展开 ▸</span></div> <div class="fbody"><div class="grid" id="charGrid"></div> <p class="note" style="margin-top:10px">共55张：古风52 · 现代2 · 户外攀登者1，可作人物参考 / 首帧。</p></div> </section>
 <section class="folder" id="about">
 <div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>关于云隙 · 联系</h2><span class="tog">展开 ▸</span></div>
 <div class="fbody about">
@@ -115,6 +116,63 @@ var IMAGES=[
  {id:'img-guzhen',title:'江南古镇雨夜',tag:'风景 / 古镇'},
  {id:'img-caoyuan',title:'高原草原落日',tag:'风景 / 草原',wide:1}
 ];
+var CHARACTERS=[
+{id:'char-01',title:'古风人物',tag:'男性'},
+{id:'char-02',title:'古风人物',tag:'男性'},
+{id:'char-03',title:'古风人物',tag:'男性'},
+{id:'char-04',title:'古风人物',tag:'女性'},
+{id:'char-05',title:'古风人物',tag:'女性'},
+{id:'char-06',title:'古风人物',tag:'女性'},
+{id:'char-07',title:'古风人物',tag:'女性'},
+{id:'char-08',title:'古风人物',tag:'女性'},
+{id:'char-10',title:'古风人物',tag:'男性'},
+{id:'char-11',title:'古风人物',tag:'男性'},
+{id:'char-12',title:'古风人物',tag:'男性'},
+{id:'char-13',title:'古风人物',tag:'男性'},
+{id:'char-14',title:'古风人物',tag:'男性'},
+{id:'char-15',title:'古风人物',tag:'男性'},
+{id:'char-16',title:'古风人物',tag:'男性'},
+{id:'char-17',title:'古风人物',tag:'男性'},
+{id:'char-18',title:'古风人物',tag:'女性 · 带豆包水印'},
+{id:'char-19',title:'古风人物',tag:'女性'},
+{id:'char-20',title:'古风人物',tag:'女性'},
+{id:'char-21',title:'古风人物',tag:'女性'},
+{id:'char-22',title:'古风人物',tag:'女性'},
+{id:'char-23',title:'古风人物',tag:'女性'},
+{id:'char-24',title:'古风人物',tag:'女性'},
+{id:'char-25',title:'古风人物',tag:'女性'},
+{id:'char-26',title:'古风人物',tag:'女性'},
+{id:'char-27',title:'古风人物',tag:'女性'},
+{id:'char-28',title:'古风人物',tag:'女性'},
+{id:'char-29',title:'古风人物',tag:'女性'},
+{id:'char-30',title:'古风人物',tag:'女性'},
+{id:'char-31',title:'古风人物',tag:'男性'},
+{id:'char-32',title:'古风人物',tag:'男性'},
+{id:'char-33',title:'古风人物',tag:'男性'},
+{id:'char-34',title:'古风人物',tag:'男性'},
+{id:'char-35',title:'古风人物',tag:'男性'},
+{id:'char-36',title:'古风人物',tag:'男性'},
+{id:'char-37',title:'古风人物',tag:'男性'},
+{id:'char-38',title:'古风人物',tag:'男性'},
+{id:'char-39',title:'古风人物',tag:'男性'},
+{id:'char-40',title:'古风人物',tag:'男性'},
+{id:'char-46',title:'现代人物',tag:'男性'},
+{id:'char-47',title:'现代人物',tag:'女性'},
+{id:'char-48',title:'古风人物',tag:'男性'},
+{id:'char-49',title:'古风人物',tag:'男性'},
+{id:'char-50',title:'古风人物',tag:'男性'},
+{id:'char-51',title:'古风人物',tag:'男性'},
+{id:'char-52',title:'古风人物',tag:'男性'},
+{id:'char-53',title:'古风人物',tag:'男性'},
+{id:'char-54',title:'古风人物',tag:'女性'},
+{id:'char-55',title:'古风人物',tag:'女性'},
+{id:'char-56',title:'古风人物',tag:'女性'},
+{id:'char-57',title:'古风人物',tag:'女性'},
+{id:'char-58',title:'古风人物',tag:'女性'},
+{id:'char-59',title:'古风人物',tag:'女性'},
+{id:'char-60',title:'古风人物',tag:'女性'},
+{id:'char-climber',title:'户外攀登者',tag:'男性'}
+];
 function b64ToBlob(b64,type){
  var bin=atob(b64),len=bin.length,arr=new Uint8Array(len);
  for(var i=0;i<len;i++){arr[i]=bin.charCodeAt(i);}
@@ -136,6 +194,7 @@ function toggleFolder(head){
  sec.className=open?'folder':'folder open';
  head.getElementsByClassName('tog')[0].innerHTML=open?'展开 ▸':'收起 ▾';
  if(!open&&sec.id==='archive'){loadArchive();}
+ if(!open&&sec.id==='characters'){loadCharacters();}
 }
 var archiveLoaded=false;
 function loadArchive(){
@@ -145,6 +204,14 @@ function loadArchive(){
   loadMedia(img.getAttribute('data-src'),'image/jpeg',function(url){
    if(url){img.src=url;img.style.opacity=1;}
   });
+ })(imgs[i]);}
+}
+var charLoaded=false;
+function loadCharacters(){
+ if(charLoaded)return;charLoaded=true;
+ var imgs=document.getElementsByClassName('charimg');
+ for(var i=0;i<imgs.length;i++){(function(img){
+  loadMedia(img.getAttribute('data-src'),'image/jpeg',function(url){if(url){img.src=url;img.style.opacity=1;}});
  })(imgs[i]);}
 }
 function playVideo(el,id){
@@ -191,6 +258,12 @@ function toast(msg){
    +'<div class="cap">'+IMAGES[i].title+'<small>'+IMAGES[i].tag+'</small></div></div>';
  }
  ig.innerHTML=html;
+ var cg=document.getElementById('charGrid');html='';
+ for(i=0;i<CHARACTERS.length;i++){
+  html+='<div class="card"><div class="ibox"><img class="charimg" data-src="'+CHARACTERS[i].id+'.jpg" alt="'+CHARACTERS[i].title+'"></div>'
+   +'<div class="cap">'+CHARACTERS[i].title+'<small>'+CHARACTERS[i].tag+'</small></div></div>';
+ }
+ cg.innerHTML=html;
  loadMedia('hero.jpg','image/jpeg',function(url){
   if(url){var h=document.getElementById('heroImg');h.src=url;h.style.opacity=1;}
  });
