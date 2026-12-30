@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云隙作品收录站</title>
+<meta name="description" content="云隙作品收录站：AI 影像作品、生图存档与在线咨询。">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#10161f;color:#e8e2d5;line-height:1.6}
+.hero{position:relative;min-height:62vh;overflow:hidden;background:#1a2432}
+.hero img.bg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.hero .shade{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(16,22,31,.25),rgba(16,22,31,.15) 45%,rgba(16,22,31,.92))}
+.hero .inner{position:relative;padding:18vh 22px 34px;text-align:center}
+.hero h1{font-size:34px;letter-spacing:6px;color:#f3e5c3;text-shadow:0 2px 18px rgba(0,0,0,.7);font-weight:600}
+.hero p{margin-top:10px;color:#d9d2c2;font-size:14px;letter-spacing:2px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.btns{margin-top:22px}
+.btn{display:inline-block;margin:5px;padding:10px 22px;border-radius:24px;font-size:14px;text-decoration:none;border:1px solid rgba(232,197,132,.65);color:#f0d9a8;background:rgba(16,22,31,.45)}
+.btn.solid{background:linear-gradient(135deg,#c99b4a,#e8c584);color:#241a08;border-color:transparent;font-weight:600}
+.note{font-size:12px;color:#a9a294;margin-top:8px}
+main{max-width:860px;margin:0 auto;padding:14px 14px 8px}
+.folder{border:1px solid #2a3648;border-radius:14px;margin:14px 0;background:#151d29;overflow:hidden}
+.fhead{display:flex;align-items:center;padding:15px 16px;cursor:pointer;user-select:none}
+.ficon{width:22px;height:16px;margin-right:11px;position:relative;flex:none}
+.ficon:before{content:"";position:absolute;left:0;top:3px;width:22px;height:13px;border-radius:3px;background:linear-gradient(135deg,#8fa5bd,#5d728c)}
+.ficon:after{content:"";position:absolute;left:0;top:0;width:10px;height:5px;border-radius:3px 3px 0 0;background:#c99b4a}
+.fhead h2{font-size:17px;letter-spacing:2px;color:#f0e6cf;flex:1}
+.fhead .tog{font-size:12px;color:#c9a961}
+.fbody{display:none;padding:4px 14px 16px}
+.folder.open .fbody{display:block}
+.grid{display:flex;flex-wrap:wrap;margin:0 -5px}
+.card{width:50%;padding:5px}
+@media(min-width:640px){.card{width:33.333%}}
+.vbox{position:relative;border-radius:10px;overflow:hidden;background:#0b1017;aspect-ratio:16/10}
+.vbox img,.vbox video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(16,22,31,.55);border:1px solid rgba(232,197,132,.8);color:#f0d9a8;font-size:17px;line-height:44px;text-align:center}
+.load{position:absolute;left:0;bottom:0;width:100%;padding:5px 0;text-align:center;font-size:12px;color:#f0d9a8;background:rgba(16,22,31,.65);display:none}
+.cap{padding:7px 2px 2px;font-size:14px;color:#ece3cf}
+.cap small{display:block;color:#9aa3ae;font-size:12px}
+.ibox{border-radius:10px;overflow:hidden;background:#0b1017;aspect-ratio:3/4}
+.ibox.wide{aspect-ratio:16/10}
+.ibox img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s}
+.mail{display:flex;align-items:center;justify-content:space-between;background:#10161f;border:1px solid #2a3648;border-radius:10px;padding:11px 13px;margin:9px 0;font-size:13px;word-break:break-all}
+.mail a{color:#e8e2d5;text-decoration:none;flex:1}
+.copy{flex:none;margin-left:10px;padding:6px 14px;border-radius:16px;border:1px solid rgba(232,197,132,.65);background:none;color:#f0d9a8;font-size:12px}
+.about p{font-size:14px;color:#cfc8b8;margin:8px 0}
+.center{text-align:center;padding:10px 0 4px}
+footer{text-align:center;padding:26px 0 34px;color:#8b93a0;font-size:13px;letter-spacing:3px}
+.toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);background:rgba(20,28,40,.94);color:#f0d9a8;padding:9px 20px;border-radius:20px;font-size:13px;display:none;z-index:9;border:1px solid rgba(232,197,132,.5)}
+</style>
+</head>
+<body>
+<header class="hero">
+<img class="bg" id="heroImg" alt="悬崖古寺云海日出">
+<div class="shade"></div>
+<div class="inner">
+<h1>云隙作品收录站</h1>
+<p>AI 影像作品 · 生图存档 · 在线咨询</p>
+<div class="btns">
+<a class="btn solid" href="https://muse.ai/s/shi-pin-zuo-pin-zhan-zi-xun-ban-xvf7xzxtgxlljxrt/yzZYuLkqK1wj6Vtx0sZhuZY-vnJJpjKIh0QRiacNx7I">在线咨询</a>
+<a class="btn" id="dlBtn" href="#" style="display:none">下载云隙App</a>
+<div class="note">目前仅支持安卓版，苹果版后续或许会跟进</div>
+</div>
+</div>
+</header>
+<main>
+<section class="folder open" id="works">
+<div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>作品墙</h2><span class="tog">收起 ▾</span></div>
+<div class="fbody"><div class="grid" id="videoGrid"></div></div>
+</section>
+<section class="folder" id="archive">
+<div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>生图存档（精选）</h2><span class="tog">展开 ▸</span></div>
+<div class="fbody"><div class="grid" id="imgGrid"></div>
+<p class="note" style="margin-top:10px">此处为精选图，完整存档与咨询请走上方「在线咨询」入口。</p></div>
+</section>
+<section class="folder" id="about">
+<div class="fhead" onclick="toggleFolder(this)"><span class="ficon"></span><h2>关于云隙 · 联系</h2><span class="tog">展开 ▸</span></div>
+<div class="fbody about">
+<p>云隙收录 AI 影像作品与生图存档。想定制某种风格的影像，可通过在线咨询与本站 AI 助手（智能工具）先聊清楚需求，作者之后会亲自跟进确认；也可直接邮件联系。</p>
+<div class="center"><a class="btn solid" href="https://muse.ai/s/shi-pin-zuo-pin-zhan-zi-xun-ban-xvf7xzxtgxlljxrt/yzZYuLkqK1wj6Vtx0sZhuZY-vnJJpjKIh0QRiacNx7I">进入在线咨询</a></div>
+<div class="mail"><a href="mailto:zhouyunjie52@gmail.com">zhouyunjie52@gmail.com</a><button class="copy" onclick="copyText('zhouyunjie52@gmail.com')">复制</button></div>
+<div class="mail"><a href="mailto:apexcrpitalzy@gmail.com">apexcrpitalzy@gmail.com</a><button class="copy" onclick="copyText('apexcrpitalzy@gmail.com')">复制</button></div>
+<div class="center"><a class="btn" id="dlBtn2" href="#" style="display:none">下载云隙App</a><div class="note">目前仅支持安卓版，苹果版后续或许会跟进</div></div>
+</div>
+</section>
+</main>
+<footer>云隙作品收录站</footer>
+<div class="toast" id="toast"></div>
+<script>
+var VIDEOS=[
+ {id:'jiangnan',title:'江南烟雨',tag:'叙事短片'},
+ {id:'xueshan',title:'穿云雪山湖',tag:'风景航拍'},
+ {id:'panbing',title:'红衣攀冰登顶',tag:'户外攀登'},
+ {id:'jijia',title:'港口机甲',tag:'奇幻'},
+ {id:'taikong',title:'太空漫游',tag:'奇幻'},
+ {id:'yunxi',title:'云隙之下',tag:'风景航拍'}
+];
+var IMAGES=[
+ {id:'img-haidongqing',title:'海东青极光云海',tag:'风景 / 峡谷云海',wide:1},
+ {id:'img-haibian1',title:'海边悬崖日出',tag:'风景 / 海边'},
+ {id:'img-haibian2',title:'海边黄昏',tag:'风景 / 海边',wide:1},
+ {id:'img-xueshan',title:'雪山星夜',tag:'风景 / 高山雪山'},
+ {id:'img-hupo',title:'雪山湖泊',tag:'风景 / 湖泊'},
+ {id:'img-xiagu1',title:'穿云峡谷',tag:'风景 / 峡谷云海',wide:1},
+ {id:'img-xiagu2',title:'峡谷云海清晨',tag:'风景 / 峡谷云海'},
+ {id:'img-gusi',title:'古寺雪后',tag:'风景 / 古寺',wide:1},
+ {id:'img-zhulin1',title:'竹林山道',tag:'风景 / 竹林'},
+ {id:'img-zhulin2',title:'竹林小木亭',tag:'风景 / 竹林'},
+ {id:'img-zhulin3',title:'竹林清泉',tag:'风景 / 竹林'},
+ {id:'img-shamo',title:'沙漠星空',tag:'风景 / 沙漠星空',wide:1},
+ {id:'img-pubu',title:'山间瀑布',tag:'风景 / 瀑布',wide:1},
+ {id:'img-guzhen',title:'江南古镇雨夜',tag:'风景 / 古镇'},
+ {id:'img-caoyuan',title:'高原草原落日',tag:'风景 / 草原',wide:1}
+];
+function b64ToBlob(b64,type){
+ var bin=atob(b64),len=bin.length,arr=new Uint8Array(len);
+ for(var i=0;i<len;i++){arr[i]=bin.charCodeAt(i);}
+ return new Blob([arr],{type:type});
+}
+function loadMedia(name,type,cb){
+ var xhr=new XMLHttpRequest();
+ xhr.open('GET','media/'+name+'.b64',true);
+ xhr.onreadystatechange=function(){
+  if(xhr.readyState===4){
+   if(xhr.status===200||xhr.status===0){cb(URL.createObjectURL(b64ToBlob(xhr.responseText.replace(/\s/g,''),type)));}
+   else{cb(null);}
+  }
+ };
+ xhr.send();
+}
+function toggleFolder(head){
+ var sec=head.parentNode,open=sec.className.indexOf('open')>-1;
+ sec.className=open?'folder':'folder open';
+ head.getElementsByClassName('tog')[0].innerHTML=open?'展开 ▸':'收起 ▾';
+ if(!open&&sec.id==='archive'){loadArchive();}
+}
+var archiveLoaded=false;
+function loadArchive(){
+ if(archiveLoaded)return;archiveLoaded=true;
+ var imgs=document.getElementsByClassName('lazyimg');
+ for(var i=0;i<imgs.length;i++){(function(img){
+  loadMedia(img.getAttribute('data-src'),'image/jpeg',function(url){
+   if(url){img.src=url;img.style.opacity=1;}
+  });
+ })(imgs[i]);}
+}
+function playVideo(el,id){
+ var box=el.parentNode;
+ var load=box.getElementsByClassName('load')[0];
+ load.style.display='block';load.innerHTML='加载中…';
+ loadMedia(id+'.mp4','video/mp4',function(url){
+  if(!url){load.innerHTML='加载失败，请检查网络后重试';return;}
+  var v=document.createElement('video');
+  v.src=url;v.controls=true;v.autoplay=true;
+  v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+  v.setAttribute('x5-video-player-type','h5');
+  box.innerHTML='';box.appendChild(v);
+  var p=v.play();if(p&&p.catch){p.catch(function(){});}
+ });
+}
+function copyText(t){
+ var ta=document.createElement('textarea');
+ ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();
+ try{document.execCommand('copy');toast('邮箱已复制');}catch(e){toast(t);}
+ document.body.removeChild(ta);
+}
+function toast(msg){
+ var el=document.getElementById('toast');
+ el.innerHTML=msg;el.style.display='block';
+ setTimeout(function(){el.style.display='none';},1800);
+}
+(function init(){
+ var vg=document.getElementById('videoGrid'),html='',i;
+ for(i=0;i<VIDEOS.length;i++){
+  html+='<div class="card"><div class="vbox"><img class="poster" data-src="poster-'+VIDEOS[i].id+'.jpg" alt="'+VIDEOS[i].title+'">'
+   +'<div class="play" onclick="playVideo(this,\''+VIDEOS[i].id+'\')">▶</div><div class="load"></div></div>'
+   +'<div class="cap">'+VIDEOS[i].title+'<small>'+VIDEOS[i].tag+'</small></div></div>';
+ }
+ vg.innerHTML=html;
+ var posters=document.getElementsByClassName('poster');
+ for(i=0;i<posters.length;i++){(function(img){
+  loadMedia(img.getAttribute('data-src'),'image/jpeg',function(url){if(url)img.src=url;});
+ })(posters[i]);}
+ var ig=document.getElementById('imgGrid');html='';
+ for(i=0;i<IMAGES.length;i++){
+  html+='<div class="card"><div class="ibox'+(IMAGES[i].wide?' wide':'')+'"><img class="lazyimg" data-src="'+IMAGES[i].id+'.jpg" alt="'+IMAGES[i].title+'"></div>'
+   +'<div class="cap">'+IMAGES[i].title+'<small>'+IMAGES[i].tag+'</small></div></div>';
+ }
+ ig.innerHTML=html;
+ loadMedia('hero.jpg','image/jpeg',function(url){
+  if(url){var h=document.getElementById('heroImg');h.src=url;h.style.opacity=1;}
+ });
+ var xhr=new XMLHttpRequest();
+ xhr.open('GET','../yunxi-version.json?t='+(new Date().getTime()),true);
+ xhr.onreadystatechange=function(){
+  if(xhr.readyState===4&&xhr.status===200){
+   try{
+    var d=JSON.parse(xhr.responseText);
+    if(d.apkUrl){
+     var label='下载云隙App'+(d.versionName?' v'+d.versionName:'');
+     var b1=document.getElementById('dlBtn'),b2=document.getElementById('dlBtn2');
+     b1.href=d.apkUrl;b1.innerHTML=label;b1.style.display='inline-block';
+     b2.href=d.apkUrl;b2.innerHTML=label;b2.style.display='inline-block';
+    }
+   }catch(e){}
+  }
+ };
+ xhr.send();
+})();
+</script>
+</body>
+</html>
