@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GYRFALCON ALGO | 海东青算法</title>
+  <meta name="description" content="海东青算法 GYRFALCON ALGO —— 冷静的量化框架、极简的风控纪律。动量、波动率与均值回归三策略矩阵，专注纳指100与黄金。" />
+  <meta name="theme-color" content="#040508" />
+  <meta property="og:title" content="GYRFALCON ALGO | 海东青算法" />
+  <meta property="og:description" content="量化 · 纪律 · 精确。先活下来，再谈收益。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Cpath d='M12 32H50M12 32L20 27M12 32L20 37' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #040508;
+      --bg-soft: #090b12;
+      --surface: rgba(16, 19, 28, 0.68);
+      --surface-hover: rgba(22, 27, 40, 0.85);
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.28);
+      --text: #f3f4f6;
+      --muted: #8b95a7;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -10%, rgba(56, 189, 248, 0.13), transparent 60%),
+        radial-gradient(760px 460px at 88% 8%, rgba(129, 140, 248, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 全屏背景视频与遮罩 */
+    .bg-video-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: var(--bg);
+      pointer-events: none;
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.42;
+      filter: saturate(0.85) contrast(1.06);
+    }
+
+    .bg-video-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(4, 5, 8, 0.28), rgba(4, 5, 8, 0.84) 72%),
+        linear-gradient(180deg, rgba(4, 5, 8, 0.58) 0%, rgba(4, 5, 8, 0.35) 50%, rgba(4, 5, 8, 0.88) 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 20%, transparent 80%);
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ticker-bar {
+      position: relative;
+      z-index: 25;
+      background: rgba(8, 10, 16, 0.9);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 36px;
+      padding: 7px 0;
+      animation: marquee 28s linear infinite;
+    }
+
+    .ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+    }
+
+    .up { color: var(--ok); }
+    .cyan { color: var(--accent); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 7, 12, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-size: 0.92rem;
+      background: linear-gradient(120deg, #ffffff 0%, #bae6fd 50%, #c7d2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.88rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.16));
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.25s, border-color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.9);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-strong);
+      color: #e2e8f0;
+    }
+
+    .btn-ghost:hover {
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px 88px;
+    }
+
+    .hero {
+      padding: 86px 0 58px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.08);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: #bae6fd;
+      margin-bottom: 24px;
+    }
+
+    .hero-logo-wrap {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 24px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.16);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6.2vw, 4.3rem);
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      line-height: 1.1;
+      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 55%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .mini-stat {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(16, 19, 28, 0.56);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .mini-stat .k {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .mini-stat .v {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 2px;
+      color: #f8fafc;
+    }
+
+    section {
+      margin-top: 72px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.48);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.38);
+      background: var(--surface-hover);
+    }
+
+    .chart-card:hover,
+    .contact-card:hover,
+    .rr-card:hover {
+      transform: none;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .metric-value {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #040508;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      touch-action: none;
+      border-radius: 12px;
+      background: rgba(6, 9, 15, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    #equityChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      background: rgba(10, 14, 24, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #f8fafc;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      white-space: nowrap;
+      transition: opacity 0.12s ease;
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.08);
+      color: #bae6fd;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .step-diagram {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .step-diagram svg {
+      width: 100%;
+      height: 76px;
+      display: block;
+      border-radius: 10px;
+      background: rgba(6, 9, 15, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .step-caption {
+      margin-top: 6px;
+      font-size: 0.73rem;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      text-align: center;
+    }
+
+    .meta-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* 盈亏比阶梯 */
+    #rr .in {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    #rr label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    #rr input {
+      box-sizing: border-box;
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px 12px;
+      background: rgba(6, 9, 15, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      outline: none;
+    }
+
+    #rr input:focus {
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+
+    #rr .sum {
+      padding: 16px 0;
+      border-block: 1px solid var(--border);
+      line-height: 2;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    #rrSteps {
+      margin-top: 14px;
+    }
+
+    #rr .step {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--ok);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.035);
+      margin-left: calc(var(--i) * 4%);
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    #rr .bad {
+      border-left-color: var(--warn);
+    }
+
+    #rr .rr-foot {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .email-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1rem;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+      display: inline-block;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      margin-top: 76px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 56px; }
+      .chart-wrap { height: 280px; }
+      #rr .step { margin-left: calc(var(--i) * 2%); }
+    }
+
+    .clock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .clock-time { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.9rem; font-weight: 700; letter-spacing: 0.04em; margin: 6px 0 2px; }
+    .session-pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--border-strong); color: var(--muted); }
+    .session-pill.open { color: #052e22; background: var(--ok); border-color: var(--ok); font-weight: 700; }
+    .session-pill.hot { color: #2a1a02; background: var(--warn); border-color: var(--warn); font-weight: 700; }
+    .sizing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .sizing-grid label { display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; color: var(--muted); }
+    .sizing-grid input, .sizing-grid select { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; color: var(--text); padding: 10px 12px; font-size: 1rem; }
+    .sizing-result { font-size: 1.02rem; line-height: 1.9; }
+    .sizing-result b { color: #7dd3fc; }
+    .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .principle-num { font-family: ui-monospace, Menlo, monospace; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.18em; }
+    #toTop { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: rgba(10,13,20,0.85); color: var(--text); font-size: 1.1rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+    #toTop.show { opacity: 1; pointer-events: auto; }
+
+    /* ===== v5.2 界面（沿用冰原金设计）：海东青 · 冰原金 ===== */
+    :root {
+      --bg: #05070c;
+      --surface: rgba(15, 20, 32, 0.72);
+      --border: rgba(212, 175, 55, 0.16);
+      --border-strong: rgba(212, 175, 55, 0.42);
+      --text: #f5f1e6;
+      --muted: #9aa3b5;
+      --accent: #7dd3fc;
+      --gold: #d4af37;
+      --gold-soft: #f0d98c;
+    }
+    body {
+      background:
+        radial-gradient(1000px 560px at 12% -8%, rgba(125, 211, 252, 0.14), transparent 60%),
+        radial-gradient(820px 500px at 90% 4%, rgba(212, 175, 55, 0.12), transparent 60%),
+        radial-gradient(700px 700px at 50% 110%, rgba(56, 189, 248, 0.07), transparent 65%),
+        var(--bg);
+    }
+    .ticker-bar { background: rgba(8, 10, 16, 0.92); border-bottom: 1px solid rgba(212,175,55,0.28); letter-spacing: 0.06em; }
+    header { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5,7,12,0.55); border-bottom: 1px solid rgba(212,175,55,0.14); }
+    .brand { letter-spacing: 0.22em; font-weight: 700; }
+    .nav-links a { position: relative; padding: 4px 2px; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: linear-gradient(90deg, var(--gold), var(--accent)); transition: width 0.25s; }
+    .nav-links a:hover::after { width: 100%; }
+    .btn {
+      background: linear-gradient(135deg, #e8c766, #b8912a);
+      color: #1a1405; border: none; border-radius: 999px; font-weight: 700;
+      box-shadow: 0 6px 22px rgba(212,175,55,0.28);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(212,175,55,0.4); }
+    .btn-ghost { background: rgba(255,255,255,0.04); color: var(--text); border: 1px solid var(--border-strong); box-shadow: none; }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
+    .hero { padding-top: 92px; }
+    .badge { border: 1px solid rgba(212,175,55,0.4); color: var(--gold-soft); background: rgba(212,175,55,0.07); letter-spacing: 0.28em; }
+    h1 {
+      font-size: clamp(3rem, 9vw, 6.2rem); letter-spacing: 0.06em; line-height: 1.02;
+      background: linear-gradient(180deg, #ffffff 20%, #dbeafe 55%, #d4af37 115%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+      filter: drop-shadow(0 10px 34px rgba(56,189,248,0.22));
+    }
+    .subtitle { font-size: 1.12rem; color: #c3cad9; max-width: 720px; }
+    .hero-stats { gap: 14px; }
+    .mini-stat {
+      background: linear-gradient(160deg, rgba(255,255,255,0.055), rgba(255,255,255,0.015));
+      border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .mini-stat .v { color: var(--gold-soft); font-size: 1.35rem; }
+    section { padding-top: 84px; }
+    .section-title { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: 0.04em; display: flex; align-items: center; gap: 16px; }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(212,175,55,0.55), transparent); }
+    .section-desc { color: var(--muted); }
+    .card {
+      background: linear-gradient(165deg, rgba(255,255,255,0.05), rgba(15,20,32,0.72) 55%);
+      border: 1px solid var(--border); border-radius: 20px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(212,175,55,0.45); box-shadow: 0 18px 44px rgba(0,0,0,0.45), 0 0 0 1px rgba(212,175,55,0.08); }
+    .tag { color: var(--gold-soft); border: 1px solid rgba(212,175,55,0.35); background: rgba(212,175,55,0.07); letter-spacing: 0.22em; }
+    .card h3 { font-size: 1.22rem; }
+    .metric-value { font-size: 1.5rem; }
+    .tab { border-radius: 999px; }
+    .tab.active { background: linear-gradient(135deg, #e8c766, #b8912a); color: #1a1405; border-color: transparent; font-weight: 700; }
+    .chart-wrap { border-radius: 16px; }
+    #rr input, .sizing-grid input, .sizing-grid select { border-radius: 12px; }
+    #rr input:focus, .sizing-grid input:focus, .sizing-grid select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,55,0.18); }
+    #rr .step { border-left: 3px solid var(--gold); background: rgba(212,175,55,0.05); border-radius: 0 14px 14px 0; }
+    .clock-time { color: #fff; text-shadow: 0 0 24px rgba(125,211,252,0.35); }
+    .principle-num { color: var(--gold); }
+    .email-addr { border-color: rgba(212,175,55,0.35); background: rgba(212,175,55,0.07); color: var(--gold-soft); }
+    footer { border-top: 1px solid rgba(212,175,55,0.18); }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    ::selection { background: rgba(212,175,55,0.4); }
+    @media (max-width: 680px) {
+      .hero { padding-top: 60px; }
+      section { padding-top: 60px; }
+      .section-title::after { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-video-layer { display: none; }
+      .hero-logo-wrap, .ticker-track { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    /* ===== v5.2 精修 ===== */
+    html { scroll-behavior: smooth; }
+    body { font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrapper { max-width: 1180px; }
+    .hero { padding-top: 110px; padding-bottom: 30px; }
+    h1 { font-weight: 800; }
+    .subtitle { line-height: 1.9; }
+    .card { box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 30px rgba(0,0,0,0.35); }
+    .section-desc { line-height: 1.8; }
+    .countdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .countdown-num { font-family: ui-monospace, Menlo, monospace; font-size: 2.2rem; font-weight: 700; color: #fff; letter-spacing: 0.05em; text-shadow: 0 0 26px rgba(212,175,55,0.35); }
+    .signal-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+    .signal-row:last-child { border-bottom: none; }
+    .signal-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+    .signal-dot.green { background: #34d399; box-shadow: 0 0 12px #34d399; }
+    .signal-dot.amber { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+    .signal-dot.red { background: #f87171; box-shadow: 0 0 12px #f87171; }
+    .faq-item { border-bottom: 1px solid rgba(212,175,55,0.14); padding: 18px 4px; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 700; color: var(--gold-soft); margin-bottom: 8px; }
+    .faq-a { color: var(--muted); line-height: 1.85; }
+    .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .roadmap .phase { font-size: 0.75rem; letter-spacing: 0.3em; color: var(--accent); }
+    .glow-line { height: 1px; margin: 70px 0 0; background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), rgba(125,211,252,0.6), transparent); }
+    /* v5.2 背景：极光云海（纯 CSS 动态） */
+    .bg-video-layer { display: none; }
+    body::before {
+      content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 15% 10%, rgba(45, 212, 191, 0.20), transparent 60%),
+        radial-gradient(800px 500px at 85% 15%, rgba(125, 211, 252, 0.18), transparent 60%),
+        radial-gradient(1000px 620px at 50% 95%, rgba(212, 175, 55, 0.14), transparent 65%),
+        radial-gradient(600px 400px at 70% 60%, rgba(167, 139, 250, 0.12), transparent 60%),
+        linear-gradient(180deg, #04060b, #070b14 55%, #04060b);
+      animation: auroraDrift 26s ease-in-out infinite alternate;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.55;
+      background-image:
+        radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+        radial-gradient(1px 1px at 32% 68%, #dbeafe, transparent),
+        radial-gradient(1.5px 1.5px at 54% 14%, #fff, transparent),
+        radial-gradient(1px 1px at 71% 42%, #f0d98c, transparent),
+        radial-gradient(1px 1px at 86% 78%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 92% 26%, #dbeafe, transparent),
+        radial-gradient(1px 1px at 44% 86%, #fff, transparent),
+        radial-gradient(1px 1px at 6% 58%, #f0d98c, transparent);
+      background-size: 100% 100%;
+    }
+    @keyframes auroraDrift {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 2%, 0) scale(1.08); }
+    }
+    .bg-video-scrim { display: none; }
+
+    /* ===== v5.2 时段感知 + 移动端 ===== */
+    .session-summary { margin-bottom: 16px; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(212,175,55,0.35); background: linear-gradient(120deg, rgba(212,175,55,0.10), rgba(125,211,252,0.07)); font-size: 1rem; line-height: 1.8; }
+    .session-summary b { color: var(--gold-soft); }
+    .card.live { border-color: rgba(52,211,153,0.65); box-shadow: 0 0 0 1px rgba(52,211,153,0.35), 0 14px 38px rgba(0,0,0,0.45); }
+    .card.live-hot { border-color: rgba(251,191,36,0.75); box-shadow: 0 0 0 1px rgba(251,191,36,0.4), 0 14px 38px rgba(0,0,0,0.45); }
+    img, svg, canvas { max-width: 100%; }
+    @media (max-width: 680px) {
+      .wrapper { padding: 0 16px 72px; }
+      .nav { padding: 11px 16px; }
+      .brand { font-size: 0.8rem; letter-spacing: 0.1em; }
+      .btn { min-height: 44px; padding: 10px 16px; }
+      h1 { font-size: clamp(2.5rem, 13vw, 3.4rem); }
+      .subtitle { font-size: 1rem; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .clock-grid, .countdown-grid, .roadmap, .principles { grid-template-columns: 1fr; }
+      .sizing-grid { grid-template-columns: 1fr 1fr; }
+      .sizing-grid label:nth-child(3) { grid-column: 1 / -1; }
+      .sizing-grid input, .sizing-grid select, #rr input { min-height: 44px; font-size: 16px; width: 100%; }
+      .clock-time { font-size: 1.7rem; }
+      .countdown-num { font-size: 1.9rem; }
+      .session-summary { font-size: 0.95rem; }
+      .tab { min-height: 40px; padding: 8px 16px; }
+    }
+    @media (max-width: 380px) {
+      .sizing-grid { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-video-layer" aria-hidden="true">
+    <video
+      class="bg-video"
+      src="./1000024206.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    ></video>
+  </div>
+  <div class="bg-video-scrim" aria-hidden="true"></div>
+
+  <canvas id="particles"></canvas>
+
+  <div class="ticker-bar" aria-label="系统模拟状态">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="dot"></span> STATUS <strong class="up">SHOWCASE</strong></span>
+      <span class="ticker-item">DATA <strong class="cyan">DEMO · 演示数据</strong></span>
+      <span class="ticker-item">MODE <strong>SHOWCASE v5.2</strong></span>
+      <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
+      <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
+      <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
+      <span class="ticker-item"><span class="dot"></span> STATUS <strong class="up">SHOWCASE</strong></span>
+      <span class="ticker-item">DATA <strong class="cyan">DEMO · 演示数据</strong></span>
+      <span class="ticker-item">MODE <strong>SHOWCASE v5.2</strong></span>
+      <span class="ticker-item">MOMENTUM <strong class="up">SCANNING</strong></span>
+      <span class="ticker-item">VOL-ARB <strong class="cyan">DELTA-NEUTRAL</strong></span>
+      <span class="ticker-item">RISK GUARD <strong class="up">ACTIVE</strong></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" stroke="rgba(186,230,253,0.6)" stroke-width="1.8"/>
+          <path d="M40 12C28 18 24 26 24 32C24 38 28 46 40 52" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M12 32H50M12 32L20 27M12 32L20 37" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>GYRFALCON ALGO</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#performance">资金曲线</a>
+        <a href="#strategies">策略矩阵</a>
+        <a href="#pipeline">执行体系</a>
+        <a href="#rr">盈亏比阶梯</a>
+        <a href="#market">市场时钟</a>
+        <a href="#sizing">仓位计算</a>
+        <a href="#contact">开发者联系</a>
+      </nav>
+      <a href="#contact" class="btn">联系开发者</a>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <section class="hero">
+      <div class="badge"><span class="dot"></span> QUANTITATIVE · DISCIPLINE · PRECISION</div>
+      <div class="hero-logo-wrap">
+        <svg width="64" height="64" viewBox="0 0 120 120" fill="none" aria-label="Gyrfalcon Algo Logo">
+          <circle cx="60" cy="60" r="46" stroke="rgba(186,230,253,0.45)" stroke-width="2"/>
+          <path d="M74 16C52 28 44 46 44 60C44 74 52 92 74 104" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M16 60H100M16 60L32 51M16 60L32 69" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>GYRFALCON<br/>ALGO</h1>
+      <p class="subtitle">海东青算法 —— 像海东青一样俯瞰市场：不追逐每一丝波动，只等风起、等高度、等一击必中的那一下。专注纳指100与黄金，纪律先于收益。</p>
+      <div class="hero-actions">
+        <a href="#performance" class="btn">查看资金曲线</a>
+        <a href="#rr" class="btn btn-ghost">盈亏比阶梯</a>
+      </div>
+      <div class="hero-stats">
+        <div class="mini-stat"><div class="k">策略模块</div><div class="v">3 组</div></div>
+        <div class="mini-stat"><div class="k">数据性质</div><div class="v">演示数据</div></div>
+        <div class="mini-stat"><div class="k">风控阈值</div><div class="v">8.5%</div></div>
+        <div class="mini-stat"><div class="k">当前版本</div><div class="v">v5.2</div></div>
+      </div>
+    </section>
+
+    <section id="performance">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">资金曲线</h2>
+          <p class="section-desc">带刻度网格与节点采样，悬停或滑动可查看净值与区间收益率。</p>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab" data-range="1M">1M</button>
+          <button class="tab" data-range="3M">3M</button>
+          <button class="tab active" data-range="1Y">1Y</button>
+          <button class="tab" data-range="ALL">ALL</button>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-header">
+          <div class="metrics">
+            <div><div class="metric-label">区间收益率</div><div class="metric-value up" id="statReturn">+0.0%</div></div>
+            <div><div class="metric-label">最大回撤</div><div class="metric-value" id="statDD">0.0%</div></div>
+            <div><div class="metric-label">模拟夏普</div><div class="metric-value cyan" id="statSharpe">0.00</div></div>
+            <div><div class="metric-label">模拟胜率</div><div class="metric-value" id="statWin">0%</div></div>
+            <div><div class="metric-label">最新净值</div><div class="metric-value" id="statNav">1.000</div></div>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="equityChart"></canvas>
+          <div class="chart-tooltip" id="chartTooltip"></div>
+        </div>
+        <div class="disclaimer">提示：本页所有数值与曲线均为前端演示数据，不构成任何投资建议或实盘业绩承诺。</div>
+      </div>
+    </section>
+
+    <section id="strategies">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">核心策略矩阵</h2>
+          <p class="section-desc">三套低相关性子模型协同工作，覆盖趋势、波动率与均值回归场景。</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="tag">MOMENTUM</span>
+          <h3>动量突破子策略</h3>
+          <p>实时扫描量价结构与流动性失衡，在趋势启动初期建立头寸，配合分段跟踪止损控制风险。</p>
+          <div class="meta-row"><span>周期：中短线</span><span>状态：SCANNING</span></div>
+        </div>
+        <div class="card">
+          <span class="tag">VOL ARB</span>
+          <h3>波动率套利子策略</h3>
+          <p>围绕隐含与已实现波动率差值构建中性对冲结构，降低单边方向暴露。</p>
+          <div class="meta-row"><span>风格：中性对冲</span><span>状态：ACTIVE</span></div>
+        </div>
+        <div class="card">
+          <span class="tag">MEAN REVERSION</span>
+          <h3>均值回归子策略</h3>
+          <p>在震荡区间与情绪过冲阶段捕捉短期偏离，配合仓位上限抑制尾部波动。</p>
+          <div class="meta-row"><span>周期：短线</span><span>状态：STANDBY</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">四步执行流水线</h2>
+          <p class="section-desc">从信号识别到动态风控，全流程规则化、可追踪。</p>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <span class="tag">STEP 01</span>
+          <h3>信号识别</h3>
+          <p>多因子过滤市场噪音，只保留高信噪比机会。</p>
+          <div class="step-diagram">
+            <svg viewBox="0 0 220 76" fill="none" aria-label="信号识别图解">
+              <path d="M14 46 Q 32 18, 48 48 T 82 44 T 114 52" stroke="rgba(148,163,184,0.35)" stroke-width="1.5" fill="none"/>
+              <line x1="124" y1="14" x2="124" y2="62" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <path d="M138 52 L 166 26 L 204 22" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="166" cy="26" r="4" fill="#34d399"/>
+              <circle cx="204" cy="22" r="3.5" fill="#38bdf8"/>
+            </svg>
+            <div class="step-caption">噪音过滤 → 有效信号输出</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">STEP 02</span>
+          <h3>风险定量</h3>
+          <p>按波动率与相关性动态分配仓位与回撤阈值。</p>
+          <div class="step-diagram">
+            <svg viewBox="0 0 220 76" fill="none" aria-label="风险定量图解">
+              <rect x="24" y="42" width="24" height="22" rx="4" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.3"/>
+              <rect x="60" y="28" width="24" height="36" rx="4" fill="rgba(129,140,248,0.28)" stroke="#818cf8" stroke-width="1.3"/>
+              <rect x="96" y="48" width="24" height="16" rx="4" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="1.3"/>
+              <path d="M138 54 A 34 34 0 0 1 200 54" stroke="rgba(255,255,255,0.16)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M138 54 A 34 34 0 0 1 182 25" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="169" cy="54" r="3.5" fill="#fff"/>
+            </svg>
+            <div class="step-caption">权重分配 · 回撤预算 ≤ 8.5%</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">STEP 03</span>
+          <h3>毫秒执行</h3>
+          <p>拆单与滑点控制并行，提升模拟成交质量。</p>
+          <div class="step-diagram">
+            <svg viewBox="0 0 220 76" fill="none" aria-label="毫秒执行图解">
+              <rect x="16" y="29" width="44" height="18" rx="5" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.4"/>
+              <text x="38" y="41" fill="#e0f2fe" font-size="9" text-anchor="middle" font-family="monospace">ORDER</text>
+              <path d="M62 34 L 114 20 M62 38 L 114 38 M62 42 L 114 56" stroke="#7dd3fc" stroke-width="1.6"/>
+              <rect x="118" y="13" width="38" height="14" rx="4" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="1.2"/>
+              <rect x="118" y="31" width="38" height="14" rx="4" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="1.2"/>
+              <rect x="118" y="49" width="38" height="14" rx="4" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="1.2"/>
+              <path d="M160 38 L 178 38" stroke="#34d399" stroke-width="1.8"/>
+              <circle cx="192" cy="38" r="11" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.5"/>
+              <path d="M187 38 L 191 42 L 198 34" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="step-caption">智能拆单 → 并行撮合确认</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="tag">STEP 04</span>
+          <h3>动态风控</h3>
+          <p>实时监控净值曲线，触发阈值自动降仓保护。</p>
+          <div class="step-diagram">
+            <svg viewBox="0 0 220 76" fill="none" aria-label="动态风控图解">
+              <line x1="16" y1="24" x2="204" y2="24" stroke="#f87171" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="202" y="18" fill="#fca5a5" font-size="8.5" text-anchor="end" font-family="monospace">GUARD LINE</text>
+              <path d="M18 54 L 56 38 L 92 45 L 128 23 L 154 27 L 176 34 L 204 31" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="128" cy="23" r="4.5" fill="#fbbf24"/>
+            </svg>
+            <div class="step-caption">实时监测 → 触线自动降仓</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rr">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">盈亏比阶梯</h2>
+          <p class="section-desc">模型推演，不代表实盘业绩，也不保证收益。</p>
+        </div>
+      </div>
+      <div class="card rr-card">
+        <div class="in">
+          <label>订单笔数<input id="rrN" type="number" value="20" min="1"></label>
+          <label>胜率 %<input id="rrP" type="number" value="30" min="0" max="100"></label>
+          <label>盈亏比 1 : R<input id="rrR" type="number" value="5" min="0.1" step="0.1"></label>
+        </div>
+        <div class="sum" id="rrSum" aria-live="polite"></div>
+        <div id="rrSteps"></div>
+        <p class="rr-foot">笔数按长期平均复利估算，未计手续费、滑点、提现和回撤降档。胜率相同，连亏顺序不同，实际路径会差很多。</p>
+      </div>
+    </section>
+
+    <section id="market">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">市场时钟</h2>
+          <p class="section-desc">主攻两个品种：纳指100 与黄金。先看现在是哪个时段，再决定要不要出手。</p>
+        </div>
+      </div>
+      <div class="session-summary" id="sessionSummary" aria-live="polite">正在判断当前时段…</div>
+      <div class="clock-grid">
+        <div class="card" id="cardBJ">
+          <span class="tag">BEIJING · 北京时间</span>
+          <div class="clock-time" id="clockBJ">--:--:--</div>
+          <span class="session-pill" id="sessionBJ">—</span>
+          <p style="margin-top:10px">亚盘偏震荡，欧盘开始有方向，美盘定生死。</p>
+        </div>
+        <div class="card" id="cardNY">
+          <span class="tag">NEW YORK · 纽约时间</span>
+          <div class="clock-time" id="clockNY">--:--:--</div>
+          <span class="session-pill" id="sessionNY">—</span>
+          <p style="margin-top:10px">纳指100 常规时段 09:30–16:00（纽约），开盘与尾盘波动最大。</p>
+        </div>
+        <div class="card" id="cardGold">
+          <span class="tag">GOLD · 伦敦时间</span>
+          <div class="clock-time" id="clockGold">--:--:--</div>
+          <span class="session-pill" id="sessionGold">—</span>
+          <p style="margin-top:10px">黄金近乎全天交易，伦敦与纽约重叠时段流动性最好。</p>
+        </div>
+      </div>
+      <div class="disclaimer">时段按纽约/伦敦/北京当地时间自动判断，夏令时由浏览器时区库自动处理；未计节假日与特殊安排，下单前以交易平台时间为准。本页不接实时行情，不显示实时报价。</div>
+    </section>
+
+    <section id="sizing">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">仓位计算器</h2>
+          <p class="section-desc">先定这一笔最多亏多少，再反推下多少手。纪律不是感觉，是算术。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="sizing-grid">
+          <label>账户资金（USD）<input id="szCapital" type="number" inputmode="decimal" value="10000" min="0"></label>
+          <label>单笔风险 %<input id="szRisk" type="number" inputmode="decimal" value="1" min="0" step="0.1"></label>
+          <label>品种
+            <select id="szSymbol">
+              <option value="nas">纳指100（1.00手每点≈1 USD）</option>
+              <option value="gold">黄金 XAUUSD（1.00手每1 USD≈100 USD）</option>
+            </select>
+          </label>
+          <label>止损距离（点 / USD）<input id="szStop" type="number" inputmode="decimal" value="50" min="0" step="0.1"></label>
+        </div>
+        <div class="sizing-result" id="szResult" aria-live="polite"></div>
+        <div class="disclaimer">按常见 CFD 合约估算：纳指100 每 1.00 手每点约 1 USD，黄金每 1.00 手每 1 USD 约 100 USD。不同平台合约规格不同，请以你的平台为准；本工具不构成投资建议。</div>
+      </div>
+    </section>
+
+    <section id="discipline">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">海东青纪律</h2>
+          <p class="section-desc">海东青不追每一只猎物。它等风，等高度，等一击必中的那一下。</p>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="card"><div class="principle-num">RULE 01</div><h3>先活下来</h3><p>单笔风险有上限，回撤有熔断。账户活着，机会永远有；账户没了，看对方向也没用。</p></div>
+        <div class="card"><div class="principle-num">RULE 02</div><h3>只做看得懂的</h3><p>纳指100 与黄金，两个品种做深做透。看不懂的行情不参与，错过不亏钱。</p></div>
+        <div class="card"><div class="principle-num">RULE 03</div><h3>盈亏比优先</h3><p>胜率可以低，盈亏比不能差。用阶梯思维管理每一笔，让利润自己奔跑。</p></div>
+        <div class="card"><div class="principle-num">RULE 04</div><h3>复盘不复仇</h3><p>连亏之后不加倍报复。停下来，记录，复盘——情绪是最大的滑点。</p></div>
+      </div>
+    </section>
+
+    <div class="glow-line"></div>
+
+    <section id="countdown">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">开盘倒计时</h2>
+          <p class="section-desc">海东青不急。等风起，等开盘，等属于自己的那一下。</p>
+        </div>
+      </div>
+      <div class="countdown-grid">
+        <div class="card">
+          <span class="tag">NASDAQ 100</span>
+          <h3>美股开盘倒计时</h3>
+          <div class="countdown-num" id="cdUS">--:--:--</div>
+          <p id="cdUSNote">按纽约时间 09:30 开盘计算（周末顺延）。</p>
+        </div>
+        <div class="card">
+          <span class="tag">GOLD</span>
+          <h3>黄金活跃时段</h3>
+          <div class="countdown-num" id="cdGold">--:--:--</div>
+          <p id="cdGoldNote">伦敦与纽约时段交叠时波动最活跃。</p>
+        </div>
+        <div class="card">
+          <span class="tag">RISK</span>
+          <h3>今日风控信号灯</h3>
+          <div class="signal-row"><span class="signal-dot green"></span><span>仓位上限：单笔风险 ≤ 1%</span></div>
+          <div class="signal-row"><span class="signal-dot amber"></span><span>连亏熔断：连亏 3 笔停手复盘</span></div>
+          <div class="signal-row"><span class="signal-dot red"></span><span>禁区：数据公布前后不追单</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">进化路线</h2>
+          <p class="section-desc">从展示站到交易终端，海东青一步一步长出翅膀。</p>
+        </div>
+      </div>
+      <div class="roadmap">
+        <div class="card"><div class="phase">PHASE 01 · 已上线</div><h3>策略展示</h3><p>资金曲线、策略矩阵、仓位计算器与市场时钟，v5.2 时段感知界面。</p></div>
+        <div class="card"><div class="phase">PHASE 02 · 进行中</div><h3>实时行情接入</h3><p>纳指100与黄金实时报价、时段提醒，让页面从静态展示变成活的看板。</p></div>
+        <div class="card"><div class="phase">PHASE 03 · 规划中</div><h3>信号与复盘</h3><p>策略信号记录、交易日志与复盘统计，用数据代替感觉。</p></div>
+        <div class="card"><div class="phase">PHASE 04 · 远景</div><h3>自动巡检与预警</h3><p>网站与策略状态自动巡检，异常第一时间预警——先活下来，再谈收益。</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">常见问题</h2>
+          <p class="section-desc">关于海东青算法，你可能想问的都在这里。</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="faq-item"><div class="faq-q">这是实盘业绩吗？</div><div class="faq-a">不是。本站所有曲线与数值均为前端演示数据，用于展示策略框架与工程质感，不构成投资建议或收益承诺。</div></div>
+        <div class="faq-item"><div class="faq-q">为什么只做纳指100和黄金？</div><div class="faq-a">两个品种做深做透：纳指100吃趋势与波动，黄金吃避险与时段。看不懂的行情不参与，错过不亏钱。</div></div>
+        <div class="faq-item"><div class="faq-q">仓位计算器怎么用？</div><div class="faq-a">填入账户资金、单笔愿意承担的风险比例和止损距离，工具会反推建议手数。合约规格因平台而异，请以你的平台为准。</div></div>
+        <div class="faq-item"><div class="faq-q">可以交流策略思路吗？</div><div class="faq-a">欢迎。页面下方有开发者邮箱，策略、页面建议或项目合作都可以聊。</div></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">开发者联系</h2>
+          <p class="section-desc">交流页面建议、策略思路或项目合作，可直接发邮件联系。</p>
+        </div>
+      </div>
+      <div class="card contact-card contact-box">
+        <div>
+          <span class="tag">CONTACT</span>
+          <h3>海东青算法 · 开发者邮箱</h3>
+          <p>点击右侧按钮可直接发送邮件，或复制邮箱地址。</p>
+          <span class="email-addr" id="devEmail">zhouyunjie52@gmail.com</span>
+        </div>
+        <div class="contact-actions">
+          <a class="btn" id="mailLink" href="mailto:zhouyunjie52@gmail.com">发送邮件</a>
+          <button class="btn btn-ghost" id="copyEmailBtn" type="button">复制邮箱</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 GYRFALCON ALGO · 海东青算法</span>
+      <span>Simulation Showcase Only · No Live Trading · v5.2 时段感知 · 市场时钟与开盘倒计时</span>
+    </footer>
+  </main>
+
+  <button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+  <script>
+    const pCanvas = document.getElementById("particles");
+    const pCtx = pCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeParticles() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+      const count = Math.min(82, Math.floor((window.innerWidth * window.innerHeight) / 16000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * pCanvas.width,
+        y: Math.random() * pCanvas.height,
+        r: Math.random() * 1.7 + 0.4,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        a: Math.random() * 0.55 + 0.2
+      }));
+    }
+
+    function drawParticles() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0) p.x = pCanvas.width;
+        if (p.x > pCanvas.width) p.x = 0;
+        if (p.y < 0) p.y = pCanvas.height;
+        if (p.y > pCanvas.height) p.y = 0;
+
+        pCtx.beginPath();
+        pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        pCtx.fillStyle = `rgba(186,230,253,${p.a})`;
+        pCtx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          if (dist < 115) {
+            pCtx.beginPath();
+            pCtx.moveTo(p.x, p.y);
+            pCtx.lineTo(q.x, q.y);
+            pCtx.strokeStyle = `rgba(125,211,252,${(1 - dist / 115) * 0.14})`;
+            pCtx.lineWidth = 0.75;
+            pCtx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+
+    window.addEventListener("resize", resizeParticles);
+    resizeParticles();
+    drawParticles();
+
+    const dataSets = {
+      "1M": {
+        labels: ["11/28","12/01","12/04","12/07","12/10","12/13","12/16","12/19","12/21","12/23","12/25","12/27"],
+        values: [1.280,1.286,1.282,1.294,1.305,1.301,1.316,1.324,1.318,1.339,1.351,1.362],
+        sharpe: "2.41",
+        win: "64%"
+      },
+      "3M": {
+        labels: ["10/01","10/08","10/15","10/22","10/29","11/05","11/12","11/19","11/26","12/04","12/14","12/27"],
+        values: [1.180,1.196,1.191,1.214,1.232,1.225,1.252,1.274,1.268,1.302,1.331,1.362],
+        sharpe: "2.18",
+        win: "61%"
+      },
+      "1Y": {
+        labels: ["01月","02月","03月","04月","05月","06月","07月","08月","09月","10月","11月","12月"],
+        values: [1.000,1.028,1.012,1.054,1.086,1.069,1.132,1.184,1.166,1.242,1.305,1.362],
+        sharpe: "2.06",
+        win: "59%"
+      },
+      "ALL": {
+        labels: ["24Q1","24Q2","24Q3","24Q4","25Q1","25Q2","25Q3","25Q4","26Q1","26Q2","26Q3","26Q4"],
+        values: [0.950,1.000,1.036,1.018,1.095,1.154,1.128,1.206,1.264,1.238,1.308,1.362],
+        sharpe: "1.94",
+        win: "58%"
+      }
+    };
+
+    const cCanvas = document.getElementById("equityChart");
+    const cCtx = cCanvas.getContext("2d");
+    const tooltip = document.getElementById("chartTooltip");
+    let currentRange = "1Y";
+    let hoverIdx = -1;
+
+    function calcMaxDD(arr) {
+      let peak = arr[0], maxDD = 0;
+      for (const v of arr) {
+        if (v > peak) peak = v;
+        maxDD = Math.max(maxDD, (peak - v) / peak);
+      }
+      return maxDD;
+    }
+
+    function drawChart(range = "1Y") {
+      const ds = dataSets[range];
+      const values = ds.values;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = cCanvas.getBoundingClientRect();
+      cCanvas.width = rect.width * dpr;
+      cCanvas.height = rect.height * dpr;
+      cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const w = rect.width, h = rect.height;
+      const padLeft = 52, padRight = 22, padTop = 24, padBottom = 34;
+      const plotW = Math.max(40, w - padLeft - padRight);
+      const plotH = Math.max(40, h - padTop - padBottom);
+
+      const rawMin = Math.min(...values);
+      const rawMax = Math.max(...values);
+      const span = Math.max(0.02, rawMax - rawMin);
+      const min = rawMin - span * 0.14;
+      const max = rawMax + span * 0.14;
+
+      cCtx.clearRect(0, 0, w, h);
+
+      cCtx.font = '11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+      cCtx.textAlign = "right";
+      cCtx.textBaseline = "middle";
+      const yTicks = 5;
+      for (let i = 0; i <= yTicks; i++) {
+        const ratio = i / yTicks;
+        const y = padTop + plotH * ratio;
+        const val = max - (max - min) * ratio;
+
+        cCtx.strokeStyle = i === yTicks ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.055)";
+        cCtx.lineWidth = 1;
+        cCtx.beginPath();
+        cCtx.moveTo(padLeft, y);
+        cCtx.lineTo(w - padRight, y);
+        cCtx.stroke();
+
+        cCtx.fillStyle = "#7c879b";
+        cCtx.fillText(val.toFixed(3), padLeft - 8, y);
+      }
+
+      const pts = values.map((v, i) => ({
+        x: padLeft + (plotW * i) / (values.length - 1),
+        y: padTop + plotH - ((v - min) / (max - min)) * plotH,
+        v,
+        label: ds.labels[i]
+      }));
+
+      cCtx.textAlign = "center";
+      cCtx.textBaseline = "top";
+      pts.forEach((pt, i) => {
+        if (i % 2 === 0 || i === pts.length - 1) {
+          cCtx.fillStyle = "#7c879b";
+          cCtx.fillText(pt.label, pt.x, padTop + plotH + 9);
+        }
+      });
+
+      const grad = cCtx.createLinearGradient(0, padTop, 0, padTop + plotH);
+      grad.addColorStop(0, "rgba(56,189,248,0.28)");
+      grad.addColorStop(0.65, "rgba(129,140,248,0.08)");
+      grad.addColorStop(1, "rgba(56,189,248,0.0)");
+
+      cCtx.beginPath();
+      pts.forEach((pt, i) => (i === 0 ? cCtx.moveTo(pt.x, pt.y) : cCtx.lineTo(pt.x, pt.y)));
+      cCtx.strokeStyle = "#7dd3fc";
+      cCtx.lineWidth = 2.4;
+      cCtx.shadowColor = "rgba(56,189,248,0.45)";
+      cCtx.shadowBlur = 8;
+      cCtx.stroke();
+      cCtx.shadowBlur = 0;
+
+      cCtx.lineTo(pts[pts.length - 1].x, padTop + plotH);
+      cCtx.lineTo(pts[0].x, padTop + plotH);
+      cCtx.closePath();
+      cCtx.fillStyle = grad;
+      cCtx.fill();
+
+      pts.forEach((pt, i) => {
+        cCtx.beginPath();
+        cCtx.arc(pt.x, pt.y, i === pts.length - 1 ? 4 : 2.3, 0, Math.PI * 2);
+        cCtx.fillStyle = i === pts.length - 1 ? "#38bdf8" : "#bae6fd";
+        cCtx.fill();
+      });
+
+      if (hoverIdx >= 0 && hoverIdx < pts.length) {
+        const p = pts[hoverIdx];
+        cCtx.save();
+        cCtx.setLineDash([4, 4]);
+        cCtx.strokeStyle = "rgba(186,230,253,0.45)";
+        cCtx.lineWidth = 1;
+        cCtx.beginPath();
+        cCtx.moveTo(p.x, padTop);
+        cCtx.lineTo(p.x, padTop + plotH);
+        cCtx.moveTo(padLeft, p.y);
+        cCtx.lineTo(w - padRight, p.y);
+        cCtx.stroke();
+        cCtx.restore();
+
+        cCtx.beginPath();
+        cCtx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+        cCtx.fillStyle = "#fff";
+        cCtx.fill();
+        cCtx.lineWidth = 2.2;
+        cCtx.strokeStyle = "#38bdf8";
+        cCtx.stroke();
+
+        const pct = ((p.v / values[0]) - 1) * 100;
+        tooltip.innerHTML = `${p.label} · 净值 <b>${p.v.toFixed(3)}</b> (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`;
+        tooltip.style.left = `${Math.min(Math.max(p.x, padLeft + 66), w - padRight - 66)}px`;
+        tooltip.style.top = `${p.y}px`;
+        tooltip.style.opacity = "1";
+      } else {
+        tooltip.style.opacity = "0";
+      }
+
+      const ret = ((values[values.length - 1] / values[0]) - 1) * 100;
+      const dd = calcMaxDD(values) * 100;
+      document.getElementById("statReturn").textContent = `${ret >= 0 ? "+" : ""}${ret.toFixed(1)}%`;
+      document.getElementById("statDD").textContent = `-${dd.toFixed(1)}%`;
+      document.getElementById("statSharpe").textContent = ds.sharpe;
+      document.getElementById("statWin").textContent = ds.win;
+      document.getElementById("statNav").textContent = values[values.length - 1].toFixed(3);
+    }
+
+    function handlePointer(clientX) {
+      const rect = cCanvas.getBoundingClientRect();
+      const padLeft = 52, padRight = 22;
+      const plotW = Math.max(40, rect.width - padLeft - padRight);
+      const rel = Math.min(Math.max(clientX - rect.left - padLeft, 0), plotW);
+      const count = dataSets[currentRange].values.length;
+      hoverIdx = Math.round((rel / plotW) * (count - 1));
+      drawChart(currentRange);
+    }
+
+    cCanvas.addEventListener("mousemove", e => handlePointer(e.clientX));
+    cCanvas.addEventListener("mouseleave", () => { hoverIdx = -1; drawChart(currentRange); });
+    cCanvas.addEventListener("touchstart", e => { if (e.touches[0]) handlePointer(e.touches[0].clientX); }, { passive: true });
+    cCanvas.addEventListener("touchmove", e => { if (e.touches[0]) handlePointer(e.touches[0].clientX); }, { passive: true });
+    cCanvas.addEventListener("touchend", () => { hoverIdx = -1; drawChart(currentRange); });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentRange = btn.dataset.range;
+        hoverIdx = -1;
+        drawChart(currentRange);
+      });
+    });
+
+    window.addEventListener("resize", () => drawChart(currentRange));
+    drawChart(currentRange);
+
+    (() => {
+      const tiers = [[10, 25, .15], [25, 60, .12], [60, 100, .10], [100, 250, .10]];
+      const $ = id => document.getElementById(id);
+      function draw() {
+        const n = Math.max(1, Math.round(+$('rrN').value || 1));
+        const p = Math.min(1, Math.max(0, (+$('rrP').value || 0) / 100));
+        const R = Math.max(.1, +$('rrR').value || 1);
+        const be = 1 / (1 + R), win = Math.round(n * p), net = +(win * R - (n - win)).toFixed(1);
+        $('rrSum').innerHTML = `保本胜率 <b>${(be * 100).toFixed(1)}%</b><br>${n} 笔中约 ${win} 胜 ${n - win} 负，合计 <b>${net > 0 ? '+' : ''}${net}R</b><br>每笔期望 <b>${(p * R - (1 - p)).toFixed(2)}R</b>`;
+        $('rrSteps').innerHTML = tiers.map(([a, b, f], i) => {
+          const g = p * Math.log(1 + f * R) + (1 - p) * Math.log(1 - f);
+          const t = g > 1e-9 ? `约 ${Math.ceil(Math.log(b / a) / g)} 笔` : '此胜率下长期无法晋级';
+          return `<div class="step${g > 1e-9 ? '' : ' bad'}" style="--i:${i}"><b>${a}U → ${b}U</b><br>单笔风险 ${f * 100}%，${t}</div>`;
+        }).join('');
+      }
+      ['rrN', 'rrP', 'rrR'].forEach(id => $(id).addEventListener('input', draw));
+      draw();
+    })();
+
+    // 市场时钟
+    // 市场时钟 + 开盘倒计时（v5.2 时段感知；夏令时由 Intl 时区库自动处理）
+    (() => {
+      // market-helpers-start
+      const TZ = { bj: "Asia/Shanghai", ny: "America/New_York", london: "Europe/London" };
+      const WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      function partsIn(tz, date) {
+        const p = {};
+        new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" })
+          .formatToParts(date).forEach(x => { p[x.type] = x.value; });
+        const hour = (+p.hour) % 24;
+        return { y: +p.year, m: +p.month, d: +p.day, wd: WD[p.weekday], hour, minute: +p.minute, second: +p.second, mins: hour * 60 + (+p.minute) };
+      }
+      // 把某时区的墙上时间换算成 UTC 时间戳（迭代求偏移，自动含夏令时）
+      function zonedToUtc(y, m, d, H, M, tz) {
+        let utc = Date.UTC(y, m - 1, d, H, M, 0);
+        for (let i = 0; i < 3; i++) {
+          const p = partsIn(tz, new Date(utc));
+          const asUtc = Date.UTC(p.y, p.m - 1, p.d, p.hour, p.minute, p.second);
+          const diff = Date.UTC(y, m - 1, d, H, M, 0) - asUtc;
+          if (!diff) break;
+          utc += diff;
+        }
+        return utc;
+      }
+      // 下一个纽约工作日 H:M（周末自动顺延）
+      function nextNyWeekday(now, H, M) {
+        const ny = partsIn(TZ.ny, now);
+        for (let add = 0; add < 8; add++) {
+          const base = new Date(Date.UTC(ny.y, ny.m - 1, ny.d + add));
+          const wd = base.getUTCDay();
+          if (wd === 0 || wd === 6) continue;
+          const t = zonedToUtc(base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate(), H, M, TZ.ny);
+          if (t > now.getTime()) return t;
+        }
+        return now.getTime();
+      }
+      function marketState(now) {
+        const bj = partsIn(TZ.bj, now), ny = partsIn(TZ.ny, now), ld = partsIn(TZ.london, now);
+        const nyWeekday = ny.wd >= 1 && ny.wd <= 5;
+        const nasdaqOpen = nyWeekday && ny.mins >= 570 && ny.mins < 960; // 纽约 09:30–16:00
+        const nasdaqHot = nasdaqOpen && (ny.mins < 630 || ny.mins >= 900); // 开盘/尾盘
+        const europeOpen = ld.wd >= 1 && ld.wd <= 5 && ld.mins >= 480 && ld.mins < 990; // 伦敦 08:00–16:30
+        const asiaOpen = bj.wd >= 1 && bj.wd <= 5 && bj.mins >= 540 && bj.mins < 900; // 北京 09:00–15:00
+        // 黄金近乎全天：周六全天休，周日纽约 18:00 后开，周五纽约 17:00 后休（近似）
+        const goldTrading = !(ny.wd === 6 || (ny.wd === 0 && ny.mins < 1080) || (ny.wd === 5 && ny.mins >= 1020));
+        const goldActive = goldTrading && nyWeekday && ny.mins >= 480 && ny.mins < 720; // 纽约 08:00–12:00 伦敦纽约重叠
+        const session = nasdaqOpen ? "美盘" : europeOpen ? "欧盘" : asiaOpen ? "亚盘" : goldTrading ? "夜盘间隙" : "周末休市";
+        return { bj, ny, ld, nyWeekday, nasdaqOpen, nasdaqHot, europeOpen, asiaOpen, goldTrading, goldActive, session };
+      }
+      // market-helpers-end
+
+      const $ = id => document.getElementById(id);
+      const fmtClock = tz => new Intl.DateTimeFormat("zh-CN", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+      const fmtBj = ts => new Intl.DateTimeFormat("zh-CN", { timeZone: TZ.bj, month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(ts));
+      const fmtDur = ms => {
+        const t = Math.max(0, Math.floor(ms / 1000));
+        const h = String(Math.floor(t / 3600)).padStart(2, "0");
+        const m = String(Math.floor(t % 3600 / 60)).padStart(2, "0");
+        const sec = String(t % 60).padStart(2, "0");
+        return h + ":" + m + ":" + sec;
+      };
+      const setPill = (id, text, cls) => { const el = $(id); if (el) { el.textContent = text; el.className = "session-pill" + (cls ? " " + cls : ""); } };
+      const setCard = (id, cls) => { const el = $(id); if (el) el.classList.toggle("live", cls === "live"), el.classList.toggle("live-hot", cls === "live-hot"); };
+
+      function tick() {
+        const now = new Date();
+        const st = marketState(now);
+        if ($("clockBJ")) $("clockBJ").textContent = fmtClock(TZ.bj).format(now);
+        if ($("clockNY")) $("clockNY").textContent = fmtClock(TZ.ny).format(now);
+        if ($("clockGold")) $("clockGold").textContent = fmtClock(TZ.london).format(now);
+
+        setPill("sessionBJ", "当前：" + st.session + "时段", st.session === "周末休市" ? "" : st.session === "美盘" ? "hot" : "open");
+        setCard("cardBJ", st.asiaOpen && !st.europeOpen && !st.nasdaqOpen ? "live" : "");
+
+        if (!st.nyWeekday) setPill("sessionNY", "纳指100 · 周末休市", "");
+        else if (st.nasdaqOpen) setPill("sessionNY", st.nasdaqHot ? "纳指100 · 交易中（高波动）" : "纳指100 · 交易中", st.nasdaqHot ? "hot" : "open");
+        else if (st.ny.mins >= 240 && st.ny.mins < 570) setPill("sessionNY", "纳指100 · 盘前时段", "");
+        else setPill("sessionNY", "纳指100 · 休市", "");
+        setCard("cardNY", st.nasdaqHot ? "live-hot" : st.nasdaqOpen ? "live" : "");
+
+        if (!st.goldTrading) setPill("sessionGold", "黄金 · 休市", "");
+        else if (st.goldActive) setPill("sessionGold", "黄金 · 伦敦纽约重叠，流动性最佳", "hot");
+        else setPill("sessionGold", "黄金 · 交易中", "open");
+        setCard("cardGold", st.goldActive ? "live-hot" : st.goldTrading ? "live" : "");
+
+        const nextOpen = nextNyWeekday(now, 9, 30);
+        const summary = $("sessionSummary");
+        if (summary) {
+          summary.innerHTML = "当前时段：<b>" + st.session + "</b> · 纳指100 " +
+            (st.nasdaqOpen ? "<b>交易中</b>" : "休市，下次开盘 " + fmtBj(nextOpen) + "（北京时间）") +
+            " · 黄金 " + (!st.goldTrading ? "休市" : st.goldActive ? "<b>活跃时段</b>" : "交易中") +
+            "。先看时段，再决定要不要出手。";
+        }
+
+        const us = $("cdUS"), usNote = $("cdUSNote"), gold = $("cdGold"), goldNote = $("cdGoldNote");
+        if (us) {
+          if (st.nasdaqOpen) {
+            const closeTs = zonedToUtc(st.ny.y, st.ny.m, st.ny.d, 16, 0, TZ.ny);
+            us.textContent = "交易中";
+            usNote.textContent = "美股正在交易，距收盘约 " + fmtDur(closeTs - now.getTime()) + "。";
+          } else {
+            us.textContent = fmtDur(nextOpen - now.getTime());
+            usNote.textContent = "下次开盘 " + fmtBj(nextOpen) + "（北京时间）· 纽约 09:30，周末顺延。";
+          }
+        }
+        if (gold) {
+          if (st.goldActive) {
+            const endTs = zonedToUtc(st.ny.y, st.ny.m, st.ny.d, 12, 0, TZ.ny);
+            gold.textContent = "活跃中";
+            goldNote.textContent = "伦敦与纽约交叠，距活跃时段结束约 " + fmtDur(endTs - now.getTime()) + "。";
+          } else {
+            const nextGold = nextNyWeekday(now, 8, 0);
+            gold.textContent = fmtDur(nextGold - now.getTime());
+            goldNote.textContent = "距下个黄金活跃时段 " + fmtBj(nextGold) + "（北京时间）· 纽约 08:00–12:00。";
+          }
+        }
+      }
+      tick(); setInterval(tick, 1000);
+    })();
+
+    // 仓位计算器
+    (() => {
+      const $ = id => document.getElementById(id);
+      function calc() {
+        const cap = Math.max(0, +$("szCapital").value || 0);
+        const riskPct = Math.max(0, +$("szRisk").value || 0);
+        const stop = Math.max(0, +$("szStop").value || 0);
+        const perLot = $("szSymbol").value === "gold" ? 100 : 1; // 每1手每单位距离的USD
+        const riskUsd = cap * riskPct / 100;
+        if (!cap || !riskUsd || !stop) { $("szResult").innerHTML = "填好资金、风险和止损距离，这里会算出建议手数。"; return; }
+        const lots = riskUsd / (stop * perLot);
+        const lotsFloor = Math.floor(lots * 100) / 100;
+        const actualRisk = lotsFloor * stop * perLot;
+        $("szResult").innerHTML =
+          `这一笔最多亏 <b>${riskUsd.toFixed(2)} USD</b>（资金的 ${riskPct}%）<br>` +
+          `止损 ${stop} ${$("szSymbol").value === "gold" ? "USD" : "点"} 时，建议手数约 <b>${lotsFloor.toFixed(2)} 手</b>` +
+          (lotsFloor >= 0.01 ? `，按此手数实际风险约 <b>${actualRisk.toFixed(2)} USD</b>` : "") +
+          (lotsFloor < 0.01 ? `<br>⚠ 不足最小 0.01 手：要么缩小止损距离，要么这笔不做。` : "") +
+          (riskPct > 2 ? `<br>⚠ 单笔风险 ${riskPct}% 已超过纪律上限 1%–2%，海东青先活下来。` : "");
+      }
+      ["szCapital", "szRisk", "szSymbol", "szStop"].forEach(id => { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+      calc();
+    })();
+
+    // 回到顶部
+    (() => {
+      const btn = document.getElementById("toTop");
+      window.addEventListener("scroll", () => btn.classList.toggle("show", window.scrollY > 600), { passive: true });
+      btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    })();
+
+    // 滚动浮现
+    (() => {
+      const els = document.querySelectorAll("section .card, .section-head, .mini-stat");
+      els.forEach(el => el.classList.add("reveal"));
+      if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      els.forEach(el => io.observe(el));
+    })();
+
+
+    const emailText = document.getElementById("devEmail").textContent.trim();
+    const copyBtn = document.getElementById("copyEmailBtn");
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(emailText);
+        const oldText = copyBtn.textContent;
+        copyBtn.textContent = "已复制";
+        setTimeout(() => { copyBtn.textContent = oldText; }, 1600);
+      } catch {
+        const oldText = copyBtn.textContent;
+        copyBtn.textContent = "请长按邮箱复制";
+        setTimeout(() => { copyBtn.textContent = oldText; }, 1800);
+      }
+    });
+  </script>
+</body>
+</html>
